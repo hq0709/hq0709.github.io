@@ -1,443 +1,154 @@
 ---
-layout: default
-title : Homepage
+layout: null
+title: Homepage
 navbar_name: Home
-num_selected: 10
 ---
-{% include widgets/profile_card.html %}
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hanqi Jiang 蒋瀚祺 — AI Researcher</title>
+<meta name="description" content="Hanqi Jiang studies medical AI, brain-inspired intelligence and quantum machine learning. Selected research, publications and notes.">
+<style>
+*{box-sizing:border-box}
+:root{--link:#175b98;--line:#e0e5ea;--muted:#526071;--head:#192737}
+body{color:#303b48;background:white;font:16px/1.6 "Segoe UI",Arial,sans-serif;margin:0}
+header,main,footer{width:min(92%,1000px);margin:auto}
+header,nav,.heading,footer,.search,.social{display:flex;align-items:center;justify-content:space-between}
+header{height:68px;border-bottom:1px solid var(--line)}
+nav{gap:30px;font-size:15px}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+a,button,summary{color:var(--link);text-decoration:none;cursor:pointer}
+a:hover,button:hover,summary:hover{text-decoration:underline;text-underline-offset:3px}
+.brand{font-size:19px;font-weight:600;color:var(--head)}
+nav a,nav button{color:var(--muted)}nav a:first-child{color:var(--link);font-weight:600}
+section{margin-top:34px}
+.profile{display:flow-root;margin-top:40px}
+.profile img{width:17%;max-width:165px;float:right;margin:6px 0 15px 5%;border-radius:5px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,b,strong{font-weight:600;color:var(--head)}
+h1{font-size:34px;letter-spacing:-.8px;line-height:1.25;margin-bottom:16px}
+h1 span{font:400 24px "Microsoft YaHei",sans-serif;margin-left:7px;letter-spacing:2px;color:#394c60}
+.profile p{margin:10px 0;max-width:79%}
+.notice{color:#8b3429;font-weight:600}
+.social{clear:both;justify-content:flex-start;gap:5px 0;flex-wrap:wrap;margin-top:15px;font-size:15px}
+.social a:not(:last-child):after{content:"·";display:inline-block;margin:0 13px;color:#92a1b2}
+.heading{border-bottom:1px solid #cfd8e2;padding-bottom:9px;gap:8px;flex-wrap:wrap}
+h2{font-size:23px;line-height:1.35;letter-spacing:-.35px}
+.heading button,small{font-size:14px}
+article{padding:17px 0;border-bottom:1px solid var(--line)}
+article:last-child{border:0;padding-bottom:0}
+h3{font-size:17px;line-height:1.42;margin-bottom:4px}
+article p,.venue,.links,article summary,.row,details p{font-size:15px}
+article p,details p,small,time{color:var(--muted)}
+.more{color:var(--link);font-style:italic}
+.venue{font-style:italic;margin:1px 0 3px}
+.links{display:inline-flex;gap:16px;margin-right:16px}
+article details{display:inline;font-size:14px}
+article summary{display:inline;list-style:none}
+article summary:after{content:' ▾';font-size:12px}
+article details[open] summary:after{content:' ▴'}
+details p{margin:8px 0;line-height:1.7}
+.row{display:grid;grid-template-columns:100px 1fr;margin-top:12px}
+section>details{padding:11px 0;border-bottom:1px solid var(--line)}
+footer{margin:38px auto 0;padding:20px 0 35px;color:var(--muted);font-size:14px}
+dialog{padding:0 28px 25px;width:min(850px,96%);height:86dvh;overscroll-behavior:contain;border:1px solid var(--line);border-radius:8px;color:inherit}
+dialog::backdrop{background:#19273755}
+body:has(dialog[open]){overflow:hidden}
+.bar{position:sticky;top:0;background:white;padding:22px 0 8px;border-bottom:1px solid var(--line)}
+.bar .heading{border:none}#close{font-size:26px;line-height:1;width:32px;color:var(--muted)}
+.search{gap:10px;margin:6px 0}input,select{border:1px solid #adbaca;background:white;border-radius:4px;padding:7px 10px}input{flex:1;min-width:0}
+@media(max-width:720px){
+header,main,footer{width:90%}header{height:58px}.brand{font-size:16px}nav{gap:14px;font-size:14px}
+.profile{margin-top:25px}.profile img{width:76px;margin:0 0 7px 10px}
+h1{font-size:28px;min-height:76px;margin-bottom:12px}h1 span{display:block;margin:5px 0;font-size:18px}
+.profile p{max-width:none;font-size:15px}.social{font-size:14px;gap:3px 14px}.social a:first-child{width:100%}.social a:not(:last-child):after{display:none}
+section{margin-top:28px}h2{font-size:20px}.heading button{font-size:13px}h3{font-size:16px}
+article p,.venue,.links,article summary,.row{font-size:14px}
+.row{grid-template-columns:80px 1fr}dialog{padding:0 14px 20px}input,select{font-size:14px;padding:7px}
+}
+@media(max-width:360px){nav{gap:10px;font-size:13px}.brand{font-size:14px}}
+</style>
 
-{% if site.data.display.homepage.show_experience %}
-{% include widgets/experience_card.html %}
-{% endif %}
-
-{% if site.data.display.homepage.show_news %}
-    {% assign count_news = site.news | size %}
-    {% if count_news > 0 %}
-        {% include widgets/news_card.html limit=site.data.display.homepage.num_news %}
-    {% endif %}
-{% endif %}
-
-{% if site.data.display.homepage.show_selected_publications %}
-    {% assign pubs = site.publications | sort: "date" | reverse | where: "selected", true %}
-    {% 
-        include widgets/publication_card.html 
-        publications=pubs
-        limit=page.num_selected
-    %}
-{% endif %}
-
-<!-- 访问统计地图（已注释）
-<div class="text-center mt-4 mb-3">
-    <script type="text/javascript" id="mapmyvisitors" src="//mapmyvisitors.com/map.js?d=UEN2gdq8P-hAbdun7NZnduKfL63k6qLbw8MxUarmyQY&cl=ffffff&w=a"></script>
-</div>
--->
-
-<!-- <script>
-    !
-    function() {
-        function n(n, e, t) {
-            return n.getAttribute(e) || t
-        }
-        function e(n) {
-            return document.getElementsByTagName(n)
-        }
-        function t() {
-            var t = e("script"),
-            o = t.length,
-            i = t[o - 1];
-            return {
-                l: o,
-                z: n(i, "zIndex", -1),
-                o: n(i, "opacity", .5),
-                c: n(i, "color", "0,0,0"),
-                n: n(i, "count", 99)
-            }
-        }
-        function o() {
-            a = m.width = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth,
-            c = m.height = window.innerHeight || document.documentElement.clientHeight || document.body.clientHeight
-        }
-        function i() {
-            r.clearRect(0, 0, a, c);
-            var n, e, t, o, m, l;
-            s.forEach(function(i, x) {
-                for (i.x += i.xa, i.y += i.ya, i.xa *= i.x > a || i.x < 0 ? -1 : 1, i.ya *= i.y > c || i.y < 0 ? -1 : 1, r.fillRect(i.x - .5, i.y - .5, 1, 1), e = x + 1; e < u.length; e++) n = u[e],
-                null !== n.x && null !== n.y && (o = i.x - n.x, m = i.y - n.y, l = o * o + m * m, l < n.max && (n === y && l >= n.max / 2 && (i.x -= .03 * o, i.y -= .03 * m), t = (n.max - l) / n.max, r.beginPath(), r.lineWidth = t / 2, r.strokeStyle = "rgba(" + d.c + "," + (t + .2) + ")", r.moveTo(i.x, i.y), r.lineTo(n.x, n.y), r.stroke()))
-            }),
-            x(i)
-        }
-        var a, c, u, m = document.createElement("canvas"),
-        d = t(),
-        l = "c_n" + d.l,
-        r = m.getContext("2d"),
-        x = window.requestAnimationFrame || window.webkitRequestAnimationFrame || window.mozRequestAnimationFrame || window.oRequestAnimationFrame || window.msRequestAnimationFrame ||
-        function(n) {
-            window.setTimeout(n, 1e3 / 45)
-        },
-        w = Math.random,
-        y = {
-            x: null,
-            y: null,
-            max: 2e4
-        };
-        m.id = l,
-        m.style.cssText = "position:fixed;top:0;left:0;z-index:" + d.z + ";opacity:" + d.o,
-        e("body")[0].appendChild(m),
-        o(),
-        window.onresize = o,
-        window.onmousemove = function(n) {
-            n = n || window.event,
-            y.x = n.clientX,
-            y.y = n.clientY
-        },
-        window.onmouseout = function() {
-            y.x = null,
-            y.y = null
-        };
-        for (var s = [], f = 0; d.n > f; f++) {
-            var h = w() * a,
-            g = w() * c,
-            v = 2 * w() - 1,
-            p = 2 * w() - 1;
-            s.push({
-                x: h,
-                y: g,
-                xa: v,
-                ya: p,
-                max: 6e3
-            })
-        }
-        u = s.concat([y]),
-        setTimeout(function() {
-            i()
-        },
-        100)
-    } ();
-</script> -->
-
+</head>
+<body id="top">
+<header><a class="brand" href="#top">Hanqi Jiang</a>
+<nav><a href="#top">Home</a><button class="archive">Publications</button><a href="https://hq0709.github.io/blog">Blog</a></nav></header>
+<main>
+<section class="profile">
+<img src="assets/images/photos/hanqi.jpg" alt="Hanqi Jiang">
+<h1>Hanqi Jiang <span lang="zh">蒋瀚祺</span></h1>
+<p>I’m a final-year Ph.D. student in Computer Science at the <a href="https://www.uga.edu/">University of Georgia</a>, advised by Distinguished Research Professor <a href="https://cobweb.cs.uga.edu/~tliu/">Tianming Liu</a>. I’m also a visiting researcher at <a href="https://www.stanford.edu/">Stanford University</a> with <a href="https://profiles.stanford.edu/lei-xing/">Lei Xing</a>, the Jacob Haimson and Sarah S. Donaldson Professor of Medical Physics, and at Massachusetts General Hospital and Harvard Medical School with Prof. <a href="https://xiangli-shaun.github.io/" title="Assistant Professor of Radiology">Xiang Li</a>.</p>
+<p>My research focuses on <b>medical image analysis</b>, <b>brain-inspired AI</b>, and <b>quantum AI</b>. I’m also a co-founder of GyriQAI.</p>
+<p class="notice">I’m seeking Research Scientist or postdoctoral positions starting in fall 2027.</p>
+<div class="social"><a href="mailto:hqjiang@stanford.edu">hqjiang@stanford.edu</a><a href="https://scholar.google.com/citations?user=adC1a0IAAAAJ&hl=en">Google Scholar</a><a href="https://github.com/hq0709">GitHub</a><a href="https://www.linkedin.com/in/hanqi-jiang-024b622b6/">LinkedIn</a><a href="https://orcid.org/0009-0007-2778-959X">ORCID</a></div>
+</section>
+<section id="research"><div class="heading"><h2>Selected Publications</h2><button class="archive">All publications →</button></div><div id="selected"></div></section>
+<section><div class="heading"><h2>News</h2></div>
+<p class="row"><time>Sep 2026</time><span>MedVIGIL was accepted to the NeurIPS 2026 Evaluations &amp; Datasets Track.</span></p>
+<p class="row"><time>Sep 2026</time><span><a href="https://www.franklin.uga.edu/news/stories/2026/ai-agents-have-memory-problem-franklin-researchers-are-working-fix-it">UGA’s Franklin College</a> featured our work on SYNAPSE and long-term agent memory.</span></p>
+<p class="row"><time>Aug 2026</time><span>Two papers were accepted to EMNLP 2026.</span></p>
+</section>
+<section><div class="heading"><h2>Background</h2></div><details><summary>Education & experience</summary><p>2026 – present · Visiting Researcher, Stanford University<br>With Lei Xing, Jacob Haimson and Sarah S. Donaldson Professor of Medical Physics<br>2025 – present · Visiting Researcher, MGH / Harvard Medical School<br>With Xiang Li, Assistant Professor of Radiology<br>2024 – present · Ph.D. in Computer Science, University of Georgia<br>2023 · Research Assistant, CUHK (Shenzhen)<br>2019 – 2023 · B.S., Lancaster University · B.Eng., Beijing Jiaotong University</p></details>
+<details><summary>Honors & academic service</summary><p>2025 · NSF Student Travel Award, AAAI FSS25 (QIML)<br>2023 · Outstanding Graduation Project of Beijing Province</p><p>Reviewer for TPAMI, TAI, TNNLS, IEEE Transactions on Image Processing, Medical Image Analysis, NeurIPS, ICLR, ECCV, AAAI, MICCAI and ISBI.</p></details></section>
+</main><footer>© 2026 Hanqi Jiang <a href="#top">Back to top ↑</a></footer>
+<dialog aria-labelledby="archiveTitle"><div class="bar"><div class="heading"><h2 id="archiveTitle">Publications</h2><button id="close" aria-label="Close">×</button></div>
+<div class="search"><input type="search" placeholder="Search titles, authors or venues" aria-label="Search papers"><select aria-label="Publication year"><option value="">All years</option><option>2026</option><option>2025</option><option>2024</option><option>Preprints</option></select></div><small id="count" aria-live="polite"></small></div><div id="results"></div></dialog>
 <script>
-	(function(name, factory) {
-		if (typeof window === "object") {
-			window[name] = factory()
-		}
-	})("Ribbons", function() {
-		var _w = window,
-			_b = document.body,
-			_d = document.documentElement;
-		var random = function() {
-				if (arguments.length === 1) {
-					if (Array.isArray(arguments[0])) {
-						var index = Math.round(random(0, arguments[0].length - 1));
-						return arguments[0][index]
-					}
-					return random(0, arguments[0])
-				} else if (arguments.length === 2) {
-					return Math.random() * (arguments[1] - arguments[0]) + arguments[0]
-				}
-				return 0
-			};
-		var screenInfo = function(e) {
-				var width = Math.max(0, _w.innerWidth || _d.clientWidth || _b.clientWidth || 0),
-					height = Math.max(0, _w.innerHeight || _d.clientHeight || _b.clientHeight || 0),
-					scrollx = Math.max(0, _w.pageXOffset || _d.scrollLeft || _b.scrollLeft || 0) - (_d.clientLeft || 0),
-					scrolly = Math.max(0, _w.pageYOffset || _d.scrollTop || _b.scrollTop || 0) - (_d.clientTop || 0);
-				return {
-					width: width,
-					height: height,
-					ratio: width / height,
-					centerx: width / 2,
-					centery: height / 2,
-					scrollx: scrollx,
-					scrolly: scrolly
-				}
-			};
-		var mouseInfo = function(e) {
-				var screen = screenInfo(e),
-					mousex = e ? Math.max(0, e.pageX || e.clientX || 0) : 0,
-					mousey = e ? Math.max(0, e.pageY || e.clientY || 0) : 0;
-				return {
-					mousex: mousex,
-					mousey: mousey,
-					centerx: mousex - screen.width / 2,
-					centery: mousey - screen.height / 2
-				}
-			};
-		var Point = function(x, y) {
-				this.x = 0;
-				this.y = 0;
-				this.set(x, y)
-			};
-		Point.prototype = {
-			constructor: Point,
-			set: function(x, y) {
-				this.x = x || 0;
-				this.y = y || 0
-			},
-			copy: function(point) {
-				this.x = point.x || 0;
-				this.y = point.y || 0;
-				return this
-			},
-			multiply: function(x, y) {
-				this.x *= x || 1;
-				this.y *= y || 1;
-				return this
-			},
-			divide: function(x, y) {
-				this.x /= x || 1;
-				this.y /= y || 1;
-				return this
-			},
-			add: function(x, y) {
-				this.x += x || 0;
-				this.y += y || 0;
-				return this
-			},
-			subtract: function(x, y) {
-				this.x -= x || 0;
-				this.y -= y || 0;
-				return this
-			},
-			clampX: function(min, max) {
-				this.x = Math.max(min, Math.min(this.x, max));
-				return this
-			},
-			clampY: function(min, max) {
-				this.y = Math.max(min, Math.min(this.y, max));
-				return this
-			},
-			flipX: function() {
-				this.x *= -1;
-				return this
-			},
-			flipY: function() {
-				this.y *= -1;
-				return this
-			}
-		};
-		var Factory = function(options) {
-				this._canvas = null;
-				this._context = null;
-				this._sto = null;
-				this._width = 0;
-				this._height = 0;
-				this._scroll = 0;
-				this._ribbons = [];
-				this._options = {
-					colorSaturation: "80%",
-					colorBrightness: "60%",
-					colorAlpha: 0.65,
-					colorCycleSpeed: 6,
-					verticalPosition: "center",
-					horizontalSpeed: 150,
-					ribbonCount: 5,
-					strokeSize: 5,
-					parallaxAmount: -0.5,
-					animateSections: true
-				};
-				this._onDraw = this._onDraw.bind(this);
-				this._onResize = this._onResize.bind(this);
-				this._onScroll = this._onScroll.bind(this);
-				this.setOptions(options);
-				this.init()
-			};
-		Factory.prototype = {
-			constructor: Factory,
-			setOptions: function(options) {
-				if (typeof options === "object") {
-					for (var key in options) {
-						if (options.hasOwnProperty(key)) {
-							this._options[key] = options[key]
-						}
-					}
-				}
-			},
-			init: function() {
-				try {
-					this._canvas = document.createElement("canvas");
-					this._canvas.style["display"] = "block";
-					this._canvas.style["position"] = "fixed";
-					this._canvas.style["margin"] = "0";
-					this._canvas.style["padding"] = "0";
-					this._canvas.style["border"] = "0";
-					this._canvas.style["outline"] = "0";
-					this._canvas.style["left"] = "0";
-					this._canvas.style["top"] = "0";
-					this._canvas.style["width"] = "100%";
-					this._canvas.style["height"] = "100%";
-					this._canvas.style["z-index"] = "-1";
-					this._onResize();
-					this._context = this._canvas.getContext("2d");
-					this._context.clearRect(0, 0, this._width, this._height);
-					this._context.globalAlpha = this._options.colorAlpha;
-					window.addEventListener("resize", this._onResize);
-					window.addEventListener("scroll", this._onScroll);
-					document.body.appendChild(this._canvas)
-				} catch (e) {
-					console.warn("Canvas Context Error: " + e.toString());
-					return
-				}
-				this._onDraw()
-			},
-			addRibbon: function() {
-				var dir = Math.round(random(1, 9)) > 5 ? "right" : "left",
-					stop = 1000,
-					hide = 200,
-					min = 0 - hide,
-					max = this._width + hide,
-					movex = 0,
-					movey = 0,
-					startx = dir === "right" ? min : max,
-					starty = Math.round(random(0, this._height));
-				if (/^(top|min)$/i.test(this._options.verticalPosition)) {
-					starty = 0 + hide
-				} else if (/^(middle|center)$/i.test(this._options.verticalPosition)) {
-					starty = this._height / 2
-				} else if (/^(bottom|max)$/i.test(this._options.verticalPosition)) {
-					starty = this._height - hide
-				}
-				var ribbon = [],
-					point1 = new Point(startx, starty),
-					point2 = new Point(startx, starty),
-					point3 = null,
-					color = Math.round(random(0, 360)),
-					delay = 0;
-				while (true) {
-					if (stop <= 0) break;
-					stop--;
-					movex = Math.round((Math.random() * 1 - 0.2) * this._options.horizontalSpeed);
-					movey = Math.round((Math.random() * 1 - 0.5) * (this._height * 0.25));
-					point3 = new Point();
-					point3.copy(point2);
-					if (dir === "right") {
-						point3.add(movex, movey);
-						if (point2.x >= max) break
-					} else if (dir === "left") {
-						point3.subtract(movex, movey);
-						if (point2.x <= min) break
-					}
-					ribbon.push({
-						point1: new Point(point1.x, point1.y),
-						point2: new Point(point2.x, point2.y),
-						point3: point3,
-						color: color,
-						delay: delay,
-						dir: dir,
-						alpha: 0,
-						phase: 0
-					});
-					point1.copy(point2);
-					point2.copy(point3);
-					delay += 4;
-					color += this._options.colorCycleSpeed
-				}
-				this._ribbons.push(ribbon)
-			},
-			_drawRibbonSection: function(section) {
-				if (section) {
-					if (section.phase >= 1 && section.alpha <= 0) {
-						return true
-					}
-					if (section.delay <= 0) {
-						section.phase += 0.02;
-						section.alpha = Math.sin(section.phase) * 1;
-						section.alpha = section.alpha <= 0 ? 0 : section.alpha;
-						section.alpha = section.alpha >= 1 ? 1 : section.alpha;
-						if (this._options.animateSections) {
-							var mod = Math.sin(1 + section.phase * Math.PI / 2) * 0.1;
-							if (section.dir === "right") {
-								section.point1.add(mod, 0);
-								section.point2.add(mod, 0);
-								section.point3.add(mod, 0)
-							} else {
-								section.point1.subtract(mod, 0);
-								section.point2.subtract(mod, 0);
-								section.point3.subtract(mod, 0)
-							}
-							section.point1.add(0, mod);
-							section.point2.add(0, mod);
-							section.point3.add(0, mod)
-						}
-					} else {
-						section.delay -= 0.5
-					}
-					var s = this._options.colorSaturation,
-						l = this._options.colorBrightness,
-						c = "hsla(" + section.color + ", " + s + ", " + l + ", " + section.alpha + " )";
-					this._context.save();
-					if (this._options.parallaxAmount !== 0) {
-						this._context.translate(0, this._scroll * this._options.parallaxAmount)
-					}
-					this._context.beginPath();
-					this._context.moveTo(section.point1.x, section.point1.y);
-					this._context.lineTo(section.point2.x, section.point2.y);
-					this._context.lineTo(section.point3.x, section.point3.y);
-					this._context.fillStyle = c;
-					this._context.fill();
-					if (this._options.strokeSize > 0) {
-						this._context.lineWidth = this._options.strokeSize;
-						this._context.strokeStyle = c;
-						this._context.lineCap = "round";
-						this._context.stroke()
-					}
-					this._context.restore()
-				}
-				return false
-			},
-			_onDraw: function() {
-				for (var i = 0, t = this._ribbons.length; i < t; ++i) {
-					if (!this._ribbons[i]) {
-						this._ribbons.splice(i, 1)
-					}
-				}
-				this._context.clearRect(0, 0, this._width, this._height);
-				for (var a = 0; a < this._ribbons.length; ++a) {
-					var ribbon = this._ribbons[a],
-						numSections = ribbon.length,
-						numDone = 0;
-					for (var b = 0; b < numSections; ++b) {
-						if (this._drawRibbonSection(ribbon[b])) {
-							numDone++
-						}
-					}
-					if (numDone >= numSections) {
-						this._ribbons[a] = null
-					}
-				}
-				if (this._ribbons.length < this._options.ribbonCount) {
-					this.addRibbon()
-				}
-				requestAnimationFrame(this._onDraw)
-			},
-			_onResize: function(e) {
-				var screen = screenInfo(e);
-				this._width = screen.width;
-				this._height = screen.height;
-				if (this._canvas) {
-					this._canvas.width = this._width;
-					this._canvas.height = this._height;
-					if (this._context) {
-						this._context.globalAlpha = this._options.colorAlpha
-					}
-				}
-			},
-			_onScroll: function(e) {
-				var screen = screenInfo(e);
-				this._scroll = screen.scrolly
-			}
-		};
-		return Factory
-	});
-	new Ribbons({
-		colorSaturation: "60%",
-		colorBrightness: "50%",
-		colorAlpha: 0.5,
-		colorCycleSpeed: 5,
-		verticalPosition: "random",
-		horizontalSpeed: 200,
-		ribbonCount: 3,
-		strokeSize: 0,
-		parallaxAmount: -0.2,
-		animateSections: true
-	});
+const papers = [
+{% assign entries = site.publications | sort: "date" | reverse %}
+{% for item in entries %}
+{
+ id: {{ item.path | split: "/" | last | remove: ".md" | jsonify }},
+ title: {{ item.title | jsonify }},
+ year: {{ item.pub_date | jsonify }},
+ venue: {{ item.pub | jsonify }},
+ authors: {{ item.authors | jsonify }} || [],
+ abstract: {{ item.abstract | jsonify }},
+ links: Object.entries({{ item.links | jsonify }} || {})
+}{% unless forloop.last %},{% endunless %}
+{% endfor %}
+];
+const $=q=>document.querySelector(q);
+const featured=['medvigil','synapse','vithinker','quantum-ai-survey'];
+function article(p,compact){
+ const el=document.createElement('article');
+ const venue=document.createElement('div');venue.className='venue';
+ venue.textContent=p.venue+' '+p.year+(p.id==='vithinker'?' · Spotlight':p.id==='medvigil'?' · Evaluations & Datasets Track':'');
+ const body=document.createElement('div'),title=document.createElement('h3'),text=document.createElement('p');
+ title.textContent=p.title;
+ p.authors.forEach((name,i)=>{
+  if(i)text.append(', ');
+  if(name.includes('Hanqi Jiang')){const me=document.createElement('strong');me.textContent=name;text.append(me)}else text.append(name);
+ });
+ if(compact&&p.authors.length>6){
+   const more=document.createElement('button');more.className='more';
+   const full=Array.from(text.childNodes);
+   const short=()=>{text.replaceChildren(...full.slice(0,5));more.textContent='et al.';text.append(' ',more)};
+   more.onclick=()=>{if(more.textContent==='et al.'){text.replaceChildren(...full);more.textContent='Show fewer';text.append(' ',more)}else short()};
+   short()
+ }
+ body.append(title,text);
+ const links=document.createElement('div');links.className='links';
+ for(const [key,url] of p.links){
+  const a=document.createElement('a');a.href=url;a.textContent=key;a.target='_blank';a.rel='noopener';links.append(a)
+ }
+ if(links.childElementCount)body.append(links);
+ if(p.abstract){
+  const d=document.createElement('details');d.innerHTML='<summary>Abstract</summary><p></p>';d.lastChild.textContent=p.abstract;body.append(d)
+ }
+ body.insertBefore(venue,text.nextSibling);el.append(body);return el
+}
+for(const id of featured)$('#selected').append(article(papers.find(p=>p.id===id),true));
+const dialog=$('dialog');
+function filter(){
+ const term=$('input').value.trim().toLowerCase(),year=$('select').value;
+ const list=papers.filter(p=>(!year||year===(p.venue==='Under review'?'Preprints':p.year))&&[p.venue,p.title,...p.authors].join(' ').toLowerCase().includes(term));
+ $('#count').textContent=list.length+' / '+papers.length+' publications';
+ $('#results').replaceChildren(...list.map(p=>article(p,false)));dialog.scrollTop=0
+}
+$('input').oninput=$('select').onchange=filter;
+document.querySelectorAll('.archive').forEach(b=>b.onclick=()=>{filter();dialog.showModal();$('input').focus()});
+$('#close').onclick=()=>dialog.close();
 </script>
+</body></html>
