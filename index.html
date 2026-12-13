@@ -23,8 +23,26 @@ a:hover,button:hover,summary:hover{text-decoration:underline;text-underline-offs
 .brand{font-size:19px;font-weight:600;color:var(--head)}
 nav a,nav button{color:var(--muted)}nav a:first-child{color:var(--link);font-weight:600}
 section{margin-top:34px}
+.affiliations{display:flex;align-items:center;gap:14px 24px;margin:18px 0 20px;flex-wrap:wrap}
+.affiliations a{display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.45;color:var(--muted)}
+.affiliations a:hover{text-decoration:none}
+.affiliations a:hover b{color:var(--link);text-decoration:underline}
+.affiliations b{display:block;font-size:17px}
+.affiliations img{width:44px;height:44px;object-fit:contain}
+.affiliations a:nth-child(2) img{width:49px;height:49px;margin:0 -3px}
+@media(max-width:1030px){
+.affiliations{flex-direction:column;align-items:flex-start;gap:12px}
+.affiliations a:nth-child(2) img{margin:0 -2px 0 -3px}
+}
+@media(max-width:720px){
+.affiliations{clear:both;margin:16px 0}
+.affiliations a{font-size:13px}
+.affiliations b{font-size:16px}
+.affiliations img{width:36px;height:36px}
+.affiliations a:nth-child(2) img{width:41px;height:41px}
+}
 .profile{display:flow-root;margin-top:40px}
-.profile img{width:17%;max-width:165px;float:right;margin:6px 0 15px 5%;border-radius:5px}
+.profile>img{width:17%;max-width:165px;float:right;margin:6px 0 15px 5%;border-radius:5px}
 h1,h2,h3,p{margin:0}
 h1,h2,h3,b,strong{font-weight:600;color:var(--head)}
 h1{font-size:34px;letter-spacing:-.8px;line-height:1.25;margin-bottom:16px}
@@ -60,7 +78,7 @@ body:has(dialog[open]){overflow:hidden}
 .search{gap:10px;margin:6px 0}input,select{border:1px solid #adbaca;background:white;border-radius:4px;padding:7px 10px}input{flex:1;min-width:0}
 @media(max-width:720px){
 header,main,footer{width:90%}header{height:58px}.brand{font-size:16px}nav{gap:14px;font-size:14px}
-.profile{margin-top:25px}.profile img{width:76px;margin:0 0 7px 10px}
+.profile{margin-top:25px}.profile>img{width:76px;margin:0 0 7px 10px}
 h1{font-size:28px;min-height:76px;margin-bottom:12px}h1 span{display:block;margin:5px 0;font-size:18px}
 .profile p{max-width:none;font-size:15px}.social{font-size:14px;gap:3px 14px}.social a:first-child{width:100%}.social a:not(:last-child):after{display:none}
 section{margin-top:28px}h2{font-size:20px}.heading button{font-size:13px}h3{font-size:16px}
@@ -78,7 +96,12 @@ article p,.venue,.links,article summary,.row{font-size:14px}
 <section class="profile">
 <img src="assets/images/photos/hanqi.jpg" alt="Hanqi Jiang">
 <h1>Hanqi Jiang <span lang="zh">蒋瀚祺</span></h1>
-<p>I’m a final-year Ph.D. student in Computer Science at the <a href="https://www.uga.edu/">University of Georgia</a>, advised by Distinguished Research Professor <a href="https://cobweb.cs.uga.edu/~tliu/">Tianming Liu</a>. I’m also a visiting researcher at <a href="https://www.stanford.edu/">Stanford University</a> with <a href="https://profiles.stanford.edu/lei-xing/">Lei Xing</a>, the Jacob Haimson and Sarah S. Donaldson Professor of Medical Physics, and at Massachusetts General Hospital and Harvard Medical School with Prof. <a href="https://xiangli-shaun.github.io/" title="Assistant Professor of Radiology">Xiang Li</a>.</p>
+<div class="affiliations">
+  <a href="https://www.uga.edu/"><img src="assets/images/badges/uga.png" alt=""><span><b>University of Georgia</b>Ph.D. Candidate</span></a>
+  <a href="https://www.stanford.edu/"><img src="assets/images/badges/stanford.png" alt=""><span><b>Stanford University</b>Visiting Researcher</span></a>
+  <a href="https://hms.harvard.edu/"><img src="assets/images/badges/hms.jpg" alt=""><span><b>Harvard Medical School</b>Visiting Researcher</span></a>
+</div>
+<p>I’m a final-year Ph.D. candidate in Computer Science at the <a href="https://www.uga.edu/">University of Georgia</a>, advised by Distinguished Research Professor <a href="https://cobweb.cs.uga.edu/~tliu/">Tianming Liu</a>. At Stanford, I work with <a href="https://profiles.stanford.edu/lei-xing/">Lei Xing</a>, the Jacob Haimson and Sarah S. Donaldson Professor of Medical Physics. At MGH, I work with Prof. <a href="https://xiangli-shaun.github.io/" title="Assistant Professor of Radiology">Xiang Li</a>.</p>
 <p>My research focuses on <b>medical image analysis</b>, <b>brain-inspired AI</b>, and <b>quantum AI</b>. I’m also a co-founder of GyriQAI.</p>
 <p class="notice">I’m seeking Research Scientist or postdoctoral positions starting in fall 2027.</p>
 <div class="social"><a href="mailto:hqjiang@stanford.edu">hqjiang@stanford.edu</a><a href="https://scholar.google.com/citations?user=adC1a0IAAAAJ&hl=en">Google Scholar</a><a href="https://github.com/hq0709">GitHub</a><a href="https://www.linkedin.com/in/hanqi-jiang-024b622b6/">LinkedIn</a><a href="https://orcid.org/0009-0007-2778-959X">ORCID</a></div>
