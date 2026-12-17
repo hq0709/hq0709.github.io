@@ -3,7 +3,12 @@
 {%- assign i = 0 -%}
 {%- for _key in authors -%}
     {%- assign last_char = _key | slice: -1, 1%}
-    {%- if last_char == "†" -%}
+    {%- assign suffix = _key | slice: -2, 2 -%}
+    {%- if suffix == "*†" -%}
+        {%- assign key = _key | split: "*" | first -%}
+        {%- assign mark = "*†" -%}
+        {%- assign has_equal_contrib = true -%}
+    {%- elsif last_char == "†" -%}
         {%- assign key = _key | split: "†" | first -%}
         {%- assign mark = "†" -%}
     {%- elsif last_char == "*" -%}
