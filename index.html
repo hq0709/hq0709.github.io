@@ -7,7 +7,7 @@ navbar_name: Home
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hanqi Jiang 蒋瀚祺 — AI Researcher</title>
-<meta name="description" content="Hanqi Jiang studies medical AI, brain-inspired intelligence and quantum machine learning. Selected research, publications and notes.">
+<meta name="description" content="Hanqi Jiang studies medical image analysis, model interpretability, and trustworthy AI. Selected research, publications and notes.">
 <style>
 *{box-sizing:border-box}
 :root{--link:#175b98;--line:#e0e5ea;--muted:#526071;--head:#192737}
@@ -67,7 +67,16 @@ article summary{display:inline;list-style:none}
 article summary:after{content:' ▾';font-size:12px}
 article details[open] summary:after{content:' ▴'}
 details p{margin:8px 0;line-height:1.7}
-.row{display:grid;grid-template-columns:100px 1fr;margin-top:12px}
+.news-list{--date:86px;--gap:34px;list-style:none;padding:0;margin:11px 0 0}
+.news-list .row{display:grid;grid-template-columns:var(--date) 1fr;column-gap:var(--gap);position:relative;padding:7px 0;line-height:1.55}
+.news-list time{font-size:14px;line-height:23px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.news-list .row::before,.news-list .row::after{content:"";position:absolute;left:calc(var(--date) + 8px);top:18px;transform:translateX(-50%)}
+.news-list .row:not(:last-child)::before{width:1px;height:100%;background:#cfdeec}
+.news-list .row::after{width:8px;height:8px;border:2px solid #93afca;border-radius:50%;background:white;box-sizing:border-box;transform:translate(-50%,-50%)}
+.news-list .row:first-child::after{background:var(--link);border-color:var(--link);box-shadow:0 0 0 4px #e6f1fb}
+.news-list .row:first-child time{color:var(--link);font-weight:600}
+.news-list strong{font-weight:700;white-space:nowrap}
+.news-list a:hover{text-decoration:underline}
 section>details{padding:11px 0;border-bottom:1px solid var(--line)}
 footer{margin:38px auto 0;padding:20px 0 35px;color:var(--muted);font-size:14px}
 dialog{padding:0 28px 25px;width:min(850px,96%);height:86dvh;overscroll-behavior:contain;border:1px solid var(--line);border-radius:8px;color:inherit}
@@ -83,7 +92,7 @@ h1{font-size:28px;min-height:76px;margin-bottom:12px}h1 span{display:block;margi
 .profile p{max-width:none;font-size:15px}.social{font-size:14px;gap:3px 14px}.social a:first-child{width:100%}.social a:not(:last-child):after{display:none}
 section{margin-top:28px}h2{font-size:20px}.heading button{font-size:13px}h3{font-size:16px}
 article p,.venue,.links,article summary,.row{font-size:14px}
-.row{grid-template-columns:80px 1fr}dialog{padding:0 14px 20px}input,select{font-size:14px;padding:7px}
+.news-list{--date:67px;--gap:23px}.news-list time{font-size:13px;line-height:22px}dialog{padding:0 14px 20px}input,select{font-size:14px;padding:7px}
 }
 @media(max-width:360px){nav{gap:10px;font-size:13px}.brand{font-size:14px}}
 </style>
@@ -101,22 +110,25 @@ article p,.venue,.links,article summary,.row{font-size:14px}
   <a href="https://www.stanford.edu/"><img src="assets/images/badges/stanford.png" alt=""><span><b>Stanford University</b>Visiting Researcher</span></a>
   <a href="https://hms.harvard.edu/"><img src="assets/images/badges/hms.jpg" alt=""><span><b>Harvard Medical School</b>Visiting Researcher</span></a>
 </div>
-<p>I’m a final-year Ph.D. candidate in Computer Science at the <a href="https://www.uga.edu/">University of Georgia</a>, advised by Distinguished Research Professor <a href="https://cobweb.cs.uga.edu/~tliu/">Tianming Liu</a>. At Stanford, I work with <a href="https://profiles.stanford.edu/lei-xing/">Lei Xing</a>, the Jacob Haimson and Sarah S. Donaldson Professor of Medical Physics. At MGH, I work with Prof. <a href="https://xiangli-shaun.github.io/" title="Assistant Professor of Radiology">Xiang Li</a>.</p>
-<p>My research focuses on <b>medical image analysis</b>, <b>brain-inspired AI</b>, and <b>quantum AI</b>. I’m also a co-founder of GyriQAI.</p>
+<p>I’m a final-year Ph.D. candidate in Computer Science at the <a href="https://www.uga.edu/">University of Georgia</a>, advised by Distinguished Research Professor <a href="https://cobweb.cs.uga.edu/~tliu/">Tianming Liu</a>. At Stanford, I work with Prof. <a href="https://profiles.stanford.edu/lei-xing/">Lei Xing</a>, the Jacob Haimson and Sarah S. Donaldson Professor of Medical Physics. At MGH, I work with Prof. <a href="https://xiangli-shaun.github.io/" title="Assistant Professor of Radiology">Xiang Li</a>.</p>
+<p>My research focuses on <b>medical image analysis</b>, <b>model interpretability</b>, and <b>trustworthy AI</b>. I’m also a co-founder of GyriQAI.</p>
 <p class="notice">I’m seeking Research Scientist or postdoctoral positions starting in fall 2027.</p>
 <div class="social"><a href="mailto:hqjiang@stanford.edu">hqjiang@stanford.edu</a><a href="https://scholar.google.com/citations?user=adC1a0IAAAAJ&hl=en">Google Scholar</a><a href="https://github.com/hq0709">GitHub</a><a href="https://www.linkedin.com/in/hanqi-jiang-024b622b6/">LinkedIn</a><a href="https://orcid.org/0009-0007-2778-959X">ORCID</a></div>
 </section>
-<section id="research"><div class="heading"><h2>Selected Publications</h2><button class="archive">All publications →</button></div><div id="selected"></div></section>
-<section><div class="heading"><h2>News</h2></div>
-<p class="row"><time>Sep 2026</time><span>MedVIGIL was accepted to the NeurIPS 2026 Evaluations &amp; Datasets Track.</span></p>
-<p class="row"><time>Sep 2026</time><span><a href="https://www.franklin.uga.edu/news/stories/2026/ai-agents-have-memory-problem-franklin-researchers-are-working-fix-it">UGA’s Franklin College</a> featured our work on SYNAPSE and long-term agent memory.</span></p>
-<p class="row"><time>Aug 2026</time><span>Two papers were accepted to EMNLP 2026.</span></p>
+<section id="news" aria-labelledby="news-title"><div class="heading"><h2 id="news-title">News</h2></div>
+<ol class="news-list">
+<li class="row"><time datetime="2026-12">Dec 2026</time><span><a href="https://openreview.net/forum?id=U9WMEU4Zac">One paper</a> was accepted to <strong>ICLR 2027</strong>.</span></li>
+<li class="row"><time datetime="2026-09">Sep 2026</time><span><a href="https://hq0709.github.io/MedVIGIL-page">MedVIGIL</a> was accepted to <strong>NeurIPS 2026</strong>.</span></li>
+<li class="row"><time datetime="2026-09">Sep 2026</time><span><a href="https://www.franklin.uga.edu/news/stories/2026/ai-agents-have-memory-problem-franklin-researchers-are-working-fix-it">UGA’s Franklin College</a> featured our work on SYNAPSE and long-term agent memory.</span></li>
+<li class="row"><time datetime="2026-08">Aug 2026</time><span>Two papers were accepted to <strong>EMNLP 2026</strong>.</span></li>
+</ol>
 </section>
+<section id="research"><div class="heading"><h2>Selected Publications</h2><button class="archive">All publications →</button></div><div id="selected"></div></section>
 <section><div class="heading"><h2>Background</h2></div><details><summary>Education & experience</summary><p>2026 – present · Visiting Researcher, Stanford University<br>With Lei Xing, Jacob Haimson and Sarah S. Donaldson Professor of Medical Physics<br>2025 – present · Visiting Researcher, MGH / Harvard Medical School<br>With Xiang Li, Assistant Professor of Radiology<br>2024 – present · Ph.D. in Computer Science, University of Georgia<br>2023 · Research Assistant, CUHK (Shenzhen)<br>2019 – 2023 · B.S., Lancaster University · B.Eng., Beijing Jiaotong University</p></details>
 <details><summary>Honors & academic service</summary><p>2025 · NSF Student Travel Award, AAAI FSS25 (QIML)<br>2023 · Outstanding Graduation Project of Beijing Province</p><p>Reviewer for TPAMI, TAI, TNNLS, IEEE Transactions on Image Processing, Medical Image Analysis, NeurIPS, ICLR, ECCV, AAAI, MICCAI and ISBI.</p></details></section>
 </main><footer>© 2026 Hanqi Jiang <a href="#top">Back to top ↑</a></footer>
 <dialog aria-labelledby="archiveTitle"><div class="bar"><div class="heading"><h2 id="archiveTitle">Publications</h2><button id="close" aria-label="Close">×</button></div>
-<div class="search"><input type="search" placeholder="Search titles, authors or venues" aria-label="Search papers"><select aria-label="Publication year"><option value="">All years</option><option>2026</option><option>2025</option><option>2024</option><option>Preprints</option></select></div><small id="count" aria-live="polite"></small></div><div id="results"></div></dialog>
+<div class="search"><input type="search" placeholder="Search titles, authors or venues" aria-label="Search papers"><select aria-label="Publication year"><option value="">All years</option><option>2027</option><option>2026</option><option>2025</option><option>2024</option><option>Preprints</option></select></div><small id="count" aria-live="polite"></small></div><div id="results"></div></dialog>
 <script>
 const papers = [
 {% assign entries = site.publications | sort: "date" | reverse %}
@@ -133,7 +145,7 @@ const papers = [
 {% endfor %}
 ];
 const $=q=>document.querySelector(q);
-const featured=['medvigil','synapse','vithinker','quantum-ai-survey'];
+const featured=['verbalizable-workspace','medvigil','synapse','vithinker','quantum-ai-survey'];
 function article(p,compact){
  const el=document.createElement('article');
  const venue=document.createElement('div');venue.className='venue';
@@ -152,6 +164,11 @@ function article(p,compact){
    short()
  }
  body.append(title,text);
+ if(p.authors.some(name=>name.endsWith('*†'))){
+  const roles=document.createElement('small');
+  roles.textContent='* Co-first authors · † Corresponding author';
+  body.append(roles);
+ }
  const links=document.createElement('div');links.className='links';
  for(const [key,url] of p.links){
   const a=document.createElement('a');a.href=url;a.textContent=key;a.target='_blank';a.rel='noopener';links.append(a)
@@ -160,7 +177,7 @@ function article(p,compact){
  if(p.abstract){
   const d=document.createElement('details');d.innerHTML='<summary>Abstract</summary><p></p>';d.lastChild.textContent=p.abstract;body.append(d)
  }
- body.insertBefore(venue,text.nextSibling);el.append(body);return el
+ body.insertBefore(venue,body.querySelector(".links, details"));el.append(body);return el
 }
 for(const id of featured)$('#selected').append(article(papers.find(p=>p.id===id),true));
 const dialog=$('dialog');
