@@ -13,6 +13,7 @@ navbar_name: Publications
         <h1>Publications</h1>
         <a href="https://scholar.google.com/citations?user=adC1a0IAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
     </header>
+    <p class="small text-muted mb-2"><span>† Corresponding author</span> &nbsp;·&nbsp; <span>* Co-first authors</span></p>
     <nav class="publication-year-nav" aria-label="Publication years">
         {% for year in pubs_by_year %}
         <a href="#year-{{ year.name }}">{{ year.name }} <span>{{ year.items.size }}</span></a>

@@ -59,7 +59,19 @@ article:last-child{border:0;padding-bottom:0}
 h3{font-size:17px;line-height:1.42;margin-bottom:4px}
 article p,.venue,.links,article summary,.row,details p{font-size:15px}
 article p,details p,small,time{color:var(--muted)}
-.more{color:var(--link);font-style:italic}
+.author-key{color:var(--muted);font-size:14px;margin:9px 0 0}
+.author-key span{white-space:nowrap}
+#research .heading{justify-content:flex-start;column-gap:18px}
+#research .author-key{margin:0}
+#research .archive{margin-left:auto}
+@media(max-width:800px){
+ #research .author-key{order:3;flex-basis:100%}
+ #research .heading{gap:5px 10px}
+}
+.bar .author-key{margin:0 0 10px}
+article sup{font-size:.78em;line-height:0;color:var(--link);font-weight:600}
+article .author{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+@media(max-width:420px){.author-key{font-size:13px}}
 .venue{font-style:italic;margin:1px 0 3px}
 .links{display:inline-flex;gap:16px;margin-right:16px}
 article details{display:inline;font-size:14px}
@@ -77,6 +89,23 @@ details p{margin:8px 0;line-height:1.7}
 .news-list .row:first-child time{color:var(--link);font-weight:600}
 .news-list strong{font-weight:700;white-space:nowrap}
 .news-list a:hover{text-decoration:underline}
+#background{scroll-margin-top:24px}
+.history{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin:19px 0}
+.history-group{display:grid;grid-template-rows:subgrid;grid-row:span 4;gap:12px}
+.history-group h3{font-size:17px;margin:0}
+.institution{display:grid;grid-template-columns:46px minmax(0,1fr) auto;column-gap:13px;align-content:start;padding:16px;border:1px solid var(--line);border-radius:8px}
+.institution img{object-fit:contain;grid-row:1/3}
+.institution>div{grid-column:2/-1;grid-row:1/3;display:grid;grid-template-columns:subgrid;align-content:start}
+.institution h4{font-size:16px;font-weight:600;line-height:1.4;margin:0;color:var(--head)}
+.institution .dates{grid-column:3;grid-row:1;font-size:13px;color:var(--muted);line-height:22px;white-space:nowrap}
+.institution .role,.institution p{grid-column:1/-1;font-size:14px;line-height:1.5;margin:3px 0 0}
+.institution p{color:var(--muted);font-size:13px}
+@media(max-width:1000px){.history{grid-template-columns:1fr;row-gap:18px}.history-group{grid-row:auto;grid-template-rows:auto;gap:10px}}
+@media(max-width:520px){
+ .institution{padding:13px;grid-template-columns:38px 1fr;column-gap:12px}
+ .institution img{width:38px;height:38px}
+ .institution .dates{grid-column:2;grid-row:3;margin-top:4px}
+}
 section>details{padding:11px 0;border-bottom:1px solid var(--line)}
 footer{margin:38px auto 0;padding:20px 0 35px;color:var(--muted);font-size:14px}
 dialog{padding:0 28px 25px;width:min(850px,96%);height:86dvh;overscroll-behavior:contain;border:1px solid var(--line);border-radius:8px;color:inherit}
@@ -123,11 +152,52 @@ article p,.venue,.links,article summary,.row{font-size:14px}
 <li class="row"><time datetime="2026-08">Aug 2026</time><span>Two papers were accepted to <strong>EMNLP 2026</strong>.</span></li>
 </ol>
 </section>
-<section id="research"><div class="heading"><h2>Selected Publications</h2><button class="archive">All publications →</button></div><div id="selected"></div></section>
-<section><div class="heading"><h2>Background</h2></div><details><summary>Education & experience</summary><p>2026 – present · Visiting Researcher, Stanford University<br>With Lei Xing, Jacob Haimson and Sarah S. Donaldson Professor of Medical Physics<br>2025 – present · Visiting Researcher, MGH / Harvard Medical School<br>With Xiang Li, Assistant Professor of Radiology<br>2024 – present · Ph.D. in Computer Science, University of Georgia<br>2023 · Research Assistant, CUHK (Shenzhen)<br>2019 – 2023 · B.S., Lancaster University · B.Eng., Beijing Jiaotong University</p></details>
+<section id="research"><div class="heading"><h2>Selected Publications</h2><p class="author-key"><span>† Corresponding author</span> &nbsp;·&nbsp; <span>* Co-first authors</span></p><button class="archive">All publications →</button></div>
+<div id="selected"></div></section>
+<section id="background" aria-labelledby="background-title">
+<div class="heading"><h2 id="background-title">Background</h2></div>
+<div class="history">
+  <div class="history-group">
+    <h3>Education</h3>
+    <div class="institution">
+      <img src="assets/images/badges/uga.png" alt="" width="46" height="46" loading="lazy">
+      <div><h4>University of Georgia</h4><div class="role">Ph.D. in Computer Science</div><p>Advised by <a href="https://cobweb.cs.uga.edu/~tliu/">Tianming Liu</a>, Distinguished Research Professor</p></div>
+      <span class="dates">2024 – present</span>
+    </div>
+    <div class="institution">
+      <img src="assets/images/badges/lu.png" alt="" width="46" height="46" loading="lazy">
+      <div><h4>Lancaster University</h4><div class="role">B.S. in Computer Science</div><p>First-Class Honours</p></div>
+      <span class="dates">2020 – 2024</span>
+    </div>
+    <div class="institution">
+      <img src="assets/images/badges/bjtu.png" alt="" width="46" height="46" loading="lazy">
+      <div><h4>Beijing Jiaotong University</h4><div class="role">B.Eng. in Computer Science</div></div>
+      <span class="dates">2020 – 2024</span>
+    </div>
+  </div>
+  <div class="history-group">
+    <h3>Research Experience</h3>
+    <div class="institution">
+      <img src="assets/images/badges/stanford.png" alt="" width="46" height="46" loading="lazy">
+      <div><h4>Stanford University</h4><div class="role">Visiting Researcher</div><p>With <a href="https://profiles.stanford.edu/lei-xing/">Prof. Lei Xing</a>, Jacob Haimson and Sarah S. Donaldson Professor of Medical Physics</p></div>
+      <span class="dates">2026 – present</span>
+    </div>
+    <div class="institution">
+      <img src="assets/images/badges/hms.jpg" alt="" width="46" height="46" loading="lazy">
+      <div><h4>MGH / Harvard Medical School</h4><div class="role">Visiting Researcher</div><p>With <a href="https://xiangli-shaun.github.io/">Prof. Xiang Li</a>, Assistant Professor of Radiology</p></div>
+      <span class="dates">2025 – present</span>
+    </div>
+    <div class="institution">
+      <img src="assets/images/badges/cuhk-sz.png" alt="" width="46" height="46" loading="lazy">
+      <div><h4>CUHK (Shenzhen)</h4><div class="role">Research Assistant</div><p>School of Data Science</p></div>
+      <span class="dates">2023</span>
+    </div>
+  </div>
+</div>
 <details><summary>Honors & academic service</summary><p>2025 · NSF Student Travel Award, AAAI FSS25 (QIML)<br>2023 · Outstanding Graduation Project of Beijing Province</p><p>Reviewer for TPAMI, TAI, TNNLS, IEEE Transactions on Image Processing, Medical Image Analysis, NeurIPS, ICLR, ECCV, AAAI, MICCAI and ISBI.</p></details></section>
 </main><footer>© 2026 Hanqi Jiang <a href="#top">Back to top ↑</a></footer>
 <dialog aria-labelledby="archiveTitle"><div class="bar"><div class="heading"><h2 id="archiveTitle">Publications</h2><button id="close" aria-label="Close">×</button></div>
+<p class="author-key"><span>† Corresponding author</span> &nbsp;·&nbsp; <span>* Co-first authors</span></p>
 <div class="search"><input type="search" placeholder="Search titles, authors or venues" aria-label="Search papers"><select aria-label="Publication year"><option value="">All years</option><option>2027</option><option>2026</option><option>2025</option><option>2024</option><option>Preprints</option></select></div><small id="count" aria-live="polite"></small></div><div id="results"></div></dialog>
 <script>
 const papers = [
@@ -146,29 +216,27 @@ const papers = [
 ];
 const $=q=>document.querySelector(q);
 const featured=['verbalizable-workspace','medvigil','synapse','vithinker','quantum-ai-survey'];
-function article(p,compact){
+function article(p){
  const el=document.createElement('article');
  const venue=document.createElement('div');venue.className='venue';
  venue.textContent=p.venue+' '+p.year+(p.id==='vithinker'?' · Spotlight':p.id==='medvigil'?' · Evaluations & Datasets Track':'');
  const body=document.createElement('div'),title=document.createElement('h3'),text=document.createElement('p');
  title.textContent=p.title;
- p.authors.forEach((name,i)=>{
+ p.authors.forEach((author,i)=>{
   if(i)text.append(', ');
-  if(name.includes('Hanqi Jiang')){const me=document.createElement('strong');me.textContent=name;text.append(me)}else text.append(name);
+  const marks=author.match(/[*†]+$/)?.[0]||'';
+  const name=author.slice(0,author.length-marks.length);
+  const person=document.createElement(name==='Hanqi Jiang'?'strong':'span');
+  person.className='author';
+  person.textContent=name;
+  if(marks){
+   const sup=document.createElement('sup');
+   sup.textContent=marks;
+   person.append(sup);
+  }
+  text.append(person);
  });
- if(compact&&p.authors.length>6){
-   const more=document.createElement('button');more.className='more';
-   const full=Array.from(text.childNodes);
-   const short=()=>{text.replaceChildren(...full.slice(0,5));more.textContent='et al.';text.append(' ',more)};
-   more.onclick=()=>{if(more.textContent==='et al.'){text.replaceChildren(...full);more.textContent='Show fewer';text.append(' ',more)}else short()};
-   short()
- }
  body.append(title,text);
- if(p.authors.some(name=>name.endsWith('*†'))){
-  const roles=document.createElement('small');
-  roles.textContent='* Co-first authors · † Corresponding author';
-  body.append(roles);
- }
  const links=document.createElement('div');links.className='links';
  for(const [key,url] of p.links){
   const a=document.createElement('a');a.href=url;a.textContent=key;a.target='_blank';a.rel='noopener';links.append(a)
@@ -179,13 +247,13 @@ function article(p,compact){
  }
  body.insertBefore(venue,body.querySelector(".links, details"));el.append(body);return el
 }
-for(const id of featured)$('#selected').append(article(papers.find(p=>p.id===id),true));
+for(const id of featured)$('#selected').append(article(papers.find(p=>p.id===id)));
 const dialog=$('dialog');
 function filter(){
  const term=$('input').value.trim().toLowerCase(),year=$('select').value;
  const list=papers.filter(p=>(!year||year===(p.venue==='Under review'?'Preprints':p.year))&&[p.venue,p.title,...p.authors].join(' ').toLowerCase().includes(term));
  $('#count').textContent=list.length+' / '+papers.length+' publications';
- $('#results').replaceChildren(...list.map(p=>article(p,false)));dialog.scrollTop=0
+ $('#results').replaceChildren(...list.map(article));dialog.scrollTop=0
 }
 $('input').oninput=$('select').onchange=filter;
 document.querySelectorAll('.archive').forEach(b=>b.onclick=()=>{filter();dialog.showModal();$('input').focus()});
