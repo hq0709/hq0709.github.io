@@ -2,35 +2,48 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Egg, Egg &amp; Jasper · Hanqi Jiang</title>
-<meta name="description" content="Meet my two cats, both named Egg Jiang, and Jasper, my Border Collie.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab Members · Pets · Hanqi (Henry) Jiang</title>
+<meta name="description" content="Meet the two Egg Jiangs and Jasper, the three members of my home lab.">
 <style>
 *{box-sizing:border-box}
-body{margin:0 auto;width:min(91%,1060px);background:#fbfaf6;color:#322d29;font:16px/1.55 "Segoe UI",Arial,sans-serif}
-nav,footer,.controls{display:flex;align-items:center}
-nav{gap:clamp(18px,4vw,30px);height:60px;border-bottom:1px solid #dfdcd4;font-size:15px}
-a{color:#56504a;text-decoration:none}
-a:hover{text-decoration:underline;text-underline-offset:4px}
-[aria-current]{font-weight:650;color:#954324}
-header{text-align:center;margin:clamp(36px,5vw,68px) 0 40px}
-h1,h2{font:normal 1em Georgia,serif;margin:0;letter-spacing:-.04em}
-h1{font-size:clamp(34px,6vw,68px);line-height:1.14}
-em,svg{color:#ac552e}
-svg{width:30px;transform:rotate(-14deg);margin-bottom:8px}
-p{margin:8px 0 0;color:#665f57}
-.album{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-section{min-width:0}
-h2{font-size:29px}
-.profile{margin:16px 0 20px}
-.profile p{font-size:15px;margin:1px 0 0}
-button{font:inherit;cursor:pointer;color:inherit;border:0;padding:0;background:none}
-.photo{overflow:hidden;border-radius:14px;display:block;position:relative;background:#eeeae1}
-.photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% var(--y,50%)}
-.photo:last-child img{aspect-ratio:1}
-.photo:after{content:"⤢";position:absolute;bottom:12px;right:12px;width:30px;line-height:30px;border-radius:50%;background:#fffdf1ed;color:#322d29;text-align:center;font-size:19px}
-@media(prefers-reduced-motion:no-preference){.photo img{transition:transform .35s}.photo:hover img{transform:scale(1.035)}}
-footer{justify-content:space-between;border-top:1px solid #dfdcd4;padding:22px 0 32px;margin-top:50px;color:#665f57;font-size:14px}
+:root{--link:#175b98;--line:#e0e5ea;--muted:#526071;--head:#192737}
+body{color:#303b48;background:white;font:16px/1.6 "Segoe UI",Arial,sans-serif;margin:0}
+header,main,footer{width:min(92%,1000px);margin:auto}
+header,nav,.heading,footer,.search,.social{display:flex;align-items:center;justify-content:space-between}
+header{justify-content:flex-start;height:60px;border-bottom:1px solid var(--line)}
+nav{gap:30px;font-size:15px}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+a,button,summary{color:var(--link);text-decoration:none;cursor:pointer}
+a:hover,button:hover,summary:hover{text-decoration:underline;text-underline-offset:3px}
+nav a{color:var(--muted)}
+nav [aria-current]{font-weight:600;color:var(--link)}
+h1,h2,p{margin:0}
+h1,h2,strong{font-weight:600;color:var(--head)}
+h1{margin:40px 0 10px;font-size:34px;letter-spacing:-.8px;line-height:1.25}
+.intro{color:var(--muted);padding-bottom:22px;border-bottom:1px solid #cfd8e2}
+section{display:grid;grid-template-columns:155px 1fr;gap:28px;padding:26px 0;border-bottom:1px solid var(--line);font-size:15px}
+.portrait{align-self:start;cursor:zoom-in}
+.portrait img{display:block;object-fit:cover;border-radius:6px;width:100%;height:auto;aspect-ratio:155/170}
+h2{display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap;font-size:23px;line-height:1.3;letter-spacing:-.4px}
+h2 span{font-size:14px;color:var(--muted);font-weight:400;letter-spacing:0}
+.profile p{margin-top:6px;max-width:78ch}
+.profile .role{margin:2px 0 10px;color:var(--muted);font-style:italic}
+.supplement{display:inline-block;margin-top:9px;font-size:14px}
+footer{font-size:14px;color:var(--muted);padding:22px 0 36px}
+.controls{display:flex;align-items:center}
+dialog button{color:white}
+@media(max-width:720px){
+ header,main,footer{width:90%}header{height:58px}nav{gap:24px;font-size:14px}
+ h1{font-size:28px;margin-top:25px}.intro{font-size:15px}
+ section{grid-template-columns:88px 1fr;gap:12px 16px;font-size:14px;padding:20px 0}
+ .profile{display:contents}.portrait{grid-row:1/3}
+ h2{font-size:20px;align-self:end;display:block}h2 span{display:block;margin-top:3px}
+ .profile .role{grid-column:2;margin:0}
+ .profile p,.supplement{grid-column:1/-1;margin:0}
+ .controls{gap:6px}nav{gap:clamp(14px,5vw,24px)}
+}
 dialog{background:transparent;border:0;padding:0;width:min(94vw,940px);max-width:none;max-height:none;color:white}
 dialog::backdrop{background:#14110ff2}
 body:has(dialog[open]){overflow:hidden}
@@ -40,41 +53,44 @@ dialog button{width:44px;height:44px;border:1px solid #ffffff70;border-radius:50
 dialog button:hover{background:#ffffff26}
 #close{display:block;margin:0 0 8px auto}
 #caption{font-size:14px;text-align:center;max-width:60%}
-@media(max-width:720px){
-nav{font-size:14px}header{margin:30px 0}header p{font-size:15px}
-.album{display:block}section{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:30px}
-.profile{grid-column:1/-1;grid-row:1;margin:0;display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap}
-h2{font-size:24px}.profile p{font-size:14px}.photo:last-child img{aspect-ratio:4/5}
-.photo:after{width:24px;line-height:24px;font-size:16px;bottom:7px;right:7px}
-footer{margin-top:32px}.controls{gap:8px}
-}
+
 </style>
 </head>
 <body>
-<nav aria-label="Main"><a href="/">Home</a><a href="/publications">Publications</a><a href="/blog">Blog</a><a href="/pets/" aria-current="page">Pets</a></nav>
+<header><nav aria-label="Main"><a href="/">Home</a><a href="/publications">Publications</a><a href="/blog">Blog</a><a href="/pets/" aria-current="page">Pets</a></nav></header>
 <main>
-<header>
-<svg aria-hidden="true" viewBox="0 0 40 38" fill="currentColor"><ellipse cx="6" cy="15" rx="4" ry="6" transform="rotate(-23 6 15)"/><ellipse cx="15" cy="8" rx="4" ry="6"/><ellipse cx="26" cy="8" rx="4" ry="6"/><ellipse cx="35" cy="15" rx="4" ry="6" transform="rotate(23 35 15)"/><path d="M20 17C14 17 6 26 7 31S14 35 20 34 32 38 34 31 26 17 20 17"/></svg>
-<h1>Egg, Egg <em>&amp;</em> Jasper</h1>
-<p>Two cats named Egg Jiang and one very focused Border Collie.</p>
-</header>
-<div class="album">
+<h1>Lab Members</h1>
+<p class="intro">Welcome to my home lab. Both cats publish as Egg Jiang. Please use coat length to disambiguate citations.</p>
 <section>
-<a class="photo" href="photos/egg-chair.jpg"><img src="photos/egg-chair.jpg" alt="Egg Jiang, the golden British Shorthair, balancing on the back of a pink chair"></a>
-<div class="profile"><h2>Egg Jiang</h2><p>British Shorthair</p></div>
-<a class="photo" href="photos/egg-look.jpg"><img loading="lazy" src="photos/egg-look.jpg" alt="The shorthair looking up with a curled tail"></a>
+  <a class="photo portrait" href="photos/egg-chair.jpg"><img src="photos/egg-chair.jpg" width="155" height="170" style="object-position:50% 38%" alt="Egg Jiang perched on the back of a pink chair"></a>
+  <div class="profile">
+    <h2>Egg Jiang <span>British Shorthair</span></h2>
+    <p class="role">Distinguished Chair of Computer Science</p>
+    <p><strong>Research interests</strong> · Occupancy prediction and human–chair interaction</p>
+    <p>Egg can predict which chair I’m about to use and get there first. The appointment is permanent.</p>
+    <a class="photo supplement" href="photos/egg-look.jpg" data-alt="Egg Jiang looking up from beside the desk chair">Supplementary Material ↗</a>
+  </div>
 </section>
 <section>
-<a class="photo" href="photos/egg-portrait.jpg"><img src="photos/egg-portrait.jpg" alt="Egg Jiang, the cream and white British Longhair, in close-up"></a>
-<div class="profile"><h2>Egg Jiang</h2><p>British Longhair</p></div>
-<a class="photo" href="photos/egg-cactus.jpg"><img loading="lazy" style="--y:92%" src="photos/egg-cactus.jpg" alt="The longhair resting beside a cactus scratching post"></a>
+  <a class="photo portrait" href="photos/egg-portrait.jpg"><img src="photos/egg-portrait.jpg" width="155" height="170" style="object-position:50% 46%" alt="The longhaired Egg Jiang looking directly at the camera"></a>
+  <div class="profile">
+    <h2>Egg Jiang <span>British Longhair</span></h2>
+    <p class="role">Senior Research Fellow · Reviewer #2</p>
+    <p><strong>Research interests</strong> · Sleep efficiency and reproducibility</p>
+    <p>Egg repeated the same nap in three different locations. All results were consistent. My paper still needs major revisions.</p>
+    <a class="photo supplement" href="photos/egg-cactus.jpg" data-alt="Egg Jiang resting beside a cactus scratching post">Supplementary Material ↗</a>
+  </div>
 </section>
 <section>
-<a class="photo" href="photos/jasper-treat.jpg"><img src="photos/jasper-treat.jpg" alt="Jasper the Border Collie looking up at a treat"></a>
-<div class="profile"><h2>Jasper</h2><p>Border Collie</p></div>
-<a class="photo" href="photos/jasper-table.jpg"><img loading="lazy" src="photos/jasper-table.jpg" alt="Jasper sitting by a round table"></a>
+  <a class="photo portrait" href="photos/jasper-table.jpg"><img src="photos/jasper-table.jpg" width="155" height="170" style="object-position:50% 48%" alt="Jasper sitting attentively beside the table"></a>
+  <div class="profile">
+    <h2>Jasper <span>Border Collie</span></h2>
+    <p class="role">Ph.D. Student in Reinforcement Learning</p>
+    <p><strong>Research interests</strong> · Reward modeling and eye tracking</p>
+    <p>Jasper maintains perfect eye contact throughout training. An ablation study revealed that the eye contact was with the treat.</p>
+    <a class="photo supplement" href="photos/jasper-treat.jpg" data-alt="Jasper tracking a treat held above his nose">Supplementary Material ↗</a>
+  </div>
 </section>
-</div>
 </main>
 <footer><a href="/">← Back to home</a><span>Hanqi (Henry) Jiang</span></footer>
 <dialog aria-label="Pet photographs">
@@ -88,10 +104,10 @@ const viewer=document.querySelector('dialog'),large=document.querySelector('#lar
 let current=0,start;
 function show(i){
  current=(i+photos.length)%photos.length;
- const link=photos[current],profile=link.parentElement.querySelector('.profile');
- large.alt=link.querySelector('img').alt;
+ const link=photos[current],profile=link.closest('section').querySelector('.profile');
+ large.alt=link.dataset.alt || link.querySelector('img').alt;
  large.src=link.href;
- document.querySelector('#caption').textContent=profile.querySelector('h2').textContent+' · '+profile.querySelector('p').textContent+' ('+(current+1)+'/'+photos.length+')';
+ document.querySelector('#caption').textContent=profile.querySelector('h2').firstChild.textContent.trim()+' · '+profile.querySelector('h2 span').textContent+' ('+(current+1)+'/'+photos.length+')';
 }
 if(viewer.showModal)photos.forEach((link,i)=>link.addEventListener('click',event=>{
  if(event.ctrlKey||event.metaKey||event.shiftKey)return;
