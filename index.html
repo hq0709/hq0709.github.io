@@ -79,7 +79,11 @@ article summary{display:inline;list-style:none}
 article summary:after{content:' ▾';font-size:12px}
 article details[open] summary:after{content:' ▴'}
 details p{margin:8px 0;line-height:1.7}
-.news-list{--date:86px;--gap:34px;list-style:none;padding:0;margin:11px 0 0}
+.news-list{--date:86px;--gap:34px;list-style:none;padding:0 10px 0 0;margin:11px 0 0;max-height:clamp(185px,29vh,230px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#a6bed3 transparent}
+.news-list:focus-visible{outline:2px solid var(--link);outline-offset:4px}
+.news-list.expanded{max-height:none;overflow:visible}
+#news-toggle{font-size:14px}
+@media print{.news-list{max-height:none;overflow:visible}#news-toggle{display:none}}
 .news-list .row{display:grid;grid-template-columns:var(--date) 1fr;column-gap:var(--gap);position:relative;padding:7px 0;line-height:1.55}
 .news-list .row>span{position:relative;padding-left:1.65em}
 .news-list [aria-hidden]{position:absolute;left:0;font-size:.95em}
@@ -89,7 +93,7 @@ details p{margin:8px 0;line-height:1.7}
 .news-list .row::after{width:8px;height:8px;border:2px solid #93afca;border-radius:50%;background:white;box-sizing:border-box;transform:translate(-50%,-50%)}
 .news-list .row:first-child::after{background:var(--link);border-color:var(--link);box-shadow:0 0 0 4px #e6f1fb}
 .news-list .row:first-child time{color:var(--link);font-weight:600}
-.news-list strong{font-weight:700;white-space:nowrap}
+.news-list strong{font-weight:700}
 .news-list a:hover{text-decoration:underline}
 #background{scroll-margin-top:24px}
 .history{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin:19px 0}
@@ -146,12 +150,13 @@ article p,.venue,.links,article summary,.row{font-size:14px}
 <p class="notice">I’m seeking Research Scientist or postdoctoral positions starting in fall 2027.</p>
 <div class="social"><a href="mailto:hqjiang@stanford.edu">hqjiang@stanford.edu</a><a href="https://scholar.google.com/citations?user=adC1a0IAAAAJ&hl=en">Google Scholar</a><a href="https://github.com/hq0709">GitHub</a><a href="https://www.linkedin.com/in/hanqi-jiang-024b622b6/">LinkedIn</a><a href="https://orcid.org/0009-0007-2778-959X">ORCID</a></div>
 </section>
-<section id="news" aria-labelledby="news-title"><div class="heading"><h2 id="news-title">News</h2></div>
-<ol class="news-list">
-<li class="row"><time datetime="2026-12">Dec 2026</time><span><span aria-hidden="true">🎉</span> <a href="https://openreview.net/forum?id=U9WMEU4Zac">One paper</a> was accepted to <strong>ICLR 2027</strong>.</span></li>
-<li class="row"><time datetime="2026-09">Sep 2026</time><span><span aria-hidden="true">🎉</span> <a href="https://hq0709.github.io/MedVIGIL-page">MedVIGIL</a> was accepted to <strong>NeurIPS 2026</strong>.</span></li>
-<li class="row"><time datetime="2026-09">Sep 2026</time><span><span aria-hidden="true">📰</span> <a href="https://www.franklin.uga.edu/news/stories/2026/ai-agents-have-memory-problem-franklin-researchers-are-working-fix-it">UGA’s Franklin College</a> featured our work on SYNAPSE and long-term agent memory.</span></li>
-<li class="row"><time datetime="2026-08">Aug 2026</time><span><span aria-hidden="true">🎉</span> Two papers were accepted to <strong>EMNLP 2026</strong>.</span></li>
+<section id="news" aria-labelledby="news-title"><div class="heading"><h2 id="news-title">News</h2><button id="news-toggle" aria-controls="news-list" aria-expanded="false" hidden>Show all</button></div>
+<ol id="news-list" class="news-list" tabindex="0" aria-labelledby="news-title">
+{% assign updates = site.news | sort: 'date' | reverse %}
+{% for entry in updates %}
+  {% assign icon = entry.title | split: ' ' | first %}
+  <li class="row"><time datetime="{{ entry.date | date: '%Y-%m-%d' }}">{{ entry.date | date: '%b %Y' }}</time><span>{% if icon == '🎉' or icon == '📰' or icon == '🎓' or icon == '👨‍🔬' %}<span aria-hidden="true">{{ icon }}</span> {{ entry.title | remove_first: icon | strip }}{% else %}{{ entry.title }}{% endif %}</span></li>
+{% endfor %}
 </ol>
 </section>
 <section id="research"><div class="heading"><h2>Selected Publications</h2><p class="author-key"><span>† Corresponding author</span> &nbsp;·&nbsp; <span>* Co-first authors</span></p><button class="archive">All publications →</button></div>
@@ -217,6 +222,15 @@ const papers = [
 {% endfor %}
 ];
 const $=q=>document.querySelector(q);
+const newsList=$('#news-list'),newsToggle=$('#news-toggle');
+newsToggle.textContent='Show all ('+newsList.children.length+')';
+newsToggle.hidden=false;
+newsToggle.onclick=()=>{
+ const expanded=newsList.classList.toggle('expanded');
+ newsToggle.setAttribute('aria-expanded',String(expanded));
+ newsToggle.textContent=expanded?'Show less':'Show all ('+newsList.children.length+')';
+ if(!expanded)newsList.scrollTop=0;
+};
 const featured=['verbalizable-workspace','medvigil','synapse','vithinker','quantum-ai-survey'];
 function article(p){
  const el=document.createElement('article');
