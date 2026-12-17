@@ -14,13 +14,13 @@ navbar_name: Home
 body{color:#303b48;background:white;font:16px/1.6 "Segoe UI",Arial,sans-serif;margin:0}
 header,main,footer{width:min(92%,1000px);margin:auto}
 header,nav,.heading,footer,.search,.social{display:flex;align-items:center;justify-content:space-between}
-header{height:68px;border-bottom:1px solid var(--line)}
+header{justify-content:flex-start;height:60px;border-bottom:1px solid var(--line)}
 nav{gap:30px;font-size:15px}
 button,input,select{font:inherit;color:inherit}
 button{background:none;border:0;padding:0;cursor:pointer}
 a,button,summary{color:var(--link);text-decoration:none;cursor:pointer}
 a:hover,button:hover,summary:hover{text-decoration:underline;text-underline-offset:3px}
-.brand{font-size:19px;font-weight:600;color:var(--head)}
+
 nav a,nav button{color:var(--muted)}nav a:first-child{color:var(--link);font-weight:600}
 section{margin-top:34px}
 .affiliations{display:flex;align-items:center;gap:14px 24px;margin:18px 0 20px;flex-wrap:wrap}
@@ -121,20 +121,20 @@ body:has(dialog[open]){overflow:hidden}
 .bar .heading{border:none}#close{font-size:26px;line-height:1;width:32px;color:var(--muted)}
 .search{gap:10px;margin:6px 0}input,select{border:1px solid #adbaca;background:white;border-radius:4px;padding:7px 10px}input{flex:1;min-width:0}
 @media(max-width:720px){
-header,main,footer{width:90%}header{height:58px}.brand{font-size:16px}nav{gap:14px;font-size:14px}
+header,main,footer{width:90%}header{height:58px}nav{gap:24px;font-size:14px}
 .profile{margin-top:25px}.profile>img{width:76px;margin:0 0 7px 10px}
-.brand span{display:none}h1{font-size:clamp(19px,6.1vw,28px);min-height:76px;margin-bottom:12px}h1 span{display:block;margin:5px 0;font-size:18px}
+h1{font-size:clamp(19px,6.1vw,28px);min-height:76px;margin-bottom:12px}h1 span{display:block;margin:5px 0;font-size:18px}
 .profile p{max-width:none;font-size:15px}.social{font-size:14px;gap:3px 14px}.social a:first-child{width:100%}.social a:not(:last-child):after{display:none}
 section{margin-top:28px}h2{font-size:20px}.heading button{font-size:13px}h3{font-size:16px}
 article p,.venue,.links,article summary,.row{font-size:14px}
 .news-list{--date:67px;--gap:23px}.news-list time{font-size:13px;line-height:22px}dialog{padding:0 14px 20px}input,select{font-size:14px;padding:7px}
 }
-@media(max-width:360px){nav{gap:10px;font-size:13px}.brand{font-size:14px}}
+
 </style>
 
 </head>
 <body id="top">
-<header><a class="brand" href="#top">Hanqi <span>(Henry) </span>Jiang</a>
+<header>
 <nav><a href="#top">Home</a><button class="archive">Publications</button><a href="https://hq0709.github.io/blog">Blog</a></nav></header>
 <main>
 <section class="profile">
