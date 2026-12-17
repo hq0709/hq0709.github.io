@@ -7,7 +7,7 @@ navbar_name: Blog
 <p class="intro">Research notes on agent memory, trustworthy multimodal AI, and medical AI evaluation.</p>
 {% for post in site.posts %}
 <article class="blog-entry">
-  <h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+  <h2><a href="{{ post.url | relative_url }}?v={{ site.time | date: '%s' }}">{{ post.title | escape }}</a></h2>
   <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %d, %Y" }}</time>
   <p>{{ post.excerpt | strip_html | truncate: 220 }}</p>
 </article>

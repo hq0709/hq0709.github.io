@@ -1,7 +1,7 @@
 <header class="site-header">
   <nav aria-label="Main">
     {% for item in site.data.navigation.pages %}
-    <a data-label="{{ item.name }}" href="{{ item.url | relative_url }}"{% if item.name == page.navbar_name %} aria-current="page"{% endif %}>{{ item.name }}</a>
+    <a data-label="{{ item.name }}" href="{{ item.url | relative_url }}?v={{ site.time | date: '%s' }}"{% if item.name == page.navbar_name %} aria-current="page"{% endif %}>{{ item.name }}</a>
     {% endfor %}
   </nav>
 </header>
