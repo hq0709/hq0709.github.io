@@ -1,52 +1,12 @@
-{%- assign authors = include.authors -%}
-{%- assign has_equal_contrib = false -%}
-{%- assign i = 0 -%}
-{%- for _key in authors -%}
-    {%- assign last_char = _key | slice: -1, 1%}
-    {%- assign suffix = _key | slice: -2, 2 -%}
-    {%- if suffix == "*†" -%}
-        {%- assign key = _key | split: "*" | first -%}
-        {%- assign mark = "*†" -%}
-        {%- assign has_equal_contrib = true -%}
-    {%- elsif last_char == "†" -%}
-        {%- assign key = _key | split: "†" | first -%}
-        {%- assign mark = "†" -%}
-    {%- elsif last_char == "*" -%}
-        {%- assign key = _key | split: "*" | first -%}
-        {%- assign mark = "*" -%}
-        {%- assign has_equal_contrib = true -%}
-    {%- else -%}
-        {%- assign key = _key -%}
-        {%- assign mark = "" -%}
-    {%- endif -%}
-
+{%- for author in include.authors -%}
+    {%- assign key = author | remove: "*" | remove: "†" -%}
+    {%- assign mark = author | remove_first: key -%}
     {%- assign info = site.data.authors[key] -%}
-
-    {%- if info['name'] -%}
-        {%- assign name = info['name'] -%}
-    {%- else -%}
-        {%- assign name = key -%}
-    {%- endif -%}
-
-    {%- if info['bold'] == true -%}
-        {%- assign display_name = name | append: mark | prepend: "<strong style='background-color: #f2f2f2;'>" | append: "</strong><u>" | append: "</u>" -%}
-    {%- else -%}
-        {%- assign display_name = name | append: mark -%}
-    {%- endif -%}
-    
-    {%- if info['url'] -%}
-        <a class="text-body" target="_blank" href="{{ info['url'] }}">{{ display_name }}</a>{%- if forloop.index < authors.size -%}, {% endif -%}
-    {%- else -%}
-        <span class="text-body">
-            {{ display_name }}{%- if forloop.index < authors.size -%}, {% endif -%}
-        </span>
-    {%- endif -%}
-
+    {%- unless forloop.first -%}{{ ", " }}{%- endunless -%}
+    {%- if info.url -%}<a class="text-body" target="_blank" rel="noopener" href="{{ info.url | escape }}">{%- endif -%}
+    {%- if info.bold -%}<strong>{%- endif -%}
+    {{- info.name | default: key | escape -}}
+    {%- if info.bold -%}</strong>{%- endif -%}
+    {%- if mark != "" -%}<sup>{{ mark }}</sup>{%- endif -%}
+    {%- if info.url -%}</a>{%- endif -%}
 {%- endfor -%}
-
-{%- if has_equal_contrib == true -%}
-<mark>(* <i>equal contribution</i>)</mark>
-{%- endif -%}
-{%- unless include.hide_corresponding_note -%}
-<mark class="publication-corresponding-note">(† <i>corresponding author</i>)</mark>
-{%- endunless -%}
