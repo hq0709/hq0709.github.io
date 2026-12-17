@@ -1,0 +1,65 @@
+*{box-sizing:border-box}
+:root{--link:#175b98;--line:#e0e5ea;--muted:#526071;--head:#192737;--ui:"Segoe UI",Arial,sans-serif}
+html{overflow-y:scroll}
+body{color:#303b48;background:#fff;font:16px/1.6 var(--ui);margin:0;padding:0}
+.site-header,.site-main,.site-footer{width:min(92%,1000px);margin:0 auto}
+.site-header,.site-header nav,.site-footer,.heading,.search,.social,.publications-header{display:flex;align-items:center;justify-content:space-between}
+.site-header{height:60px;border-bottom:1px solid var(--line);position:relative;z-index:4;background:white}
+.site-header nav{gap:30px;font:15px/1.6 var(--ui);font-feature-settings:normal}
+.site-header nav a{display:grid;justify-items:start;color:var(--muted);font-weight:400;text-decoration:none;letter-spacing:normal;font-family:var(--ui)}
+.site-header nav a::after{content:attr(data-label);font-weight:600;visibility:hidden;height:0;overflow:hidden}
+.site-header nav a[aria-current=page]{color:var(--link);font-weight:600}
+.site-header nav a:hover,.site-footer a:hover{text-decoration:underline;text-underline-offset:3px}
+.site-footer{margin:38px auto 0;padding:20px 0 35px;color:var(--muted);font:14px/1.6 var(--ui);border-top:1px solid var(--line);position:relative}
+.site-footer a,.site-main a,:where(.site-main) button,.site-main summary{color:var(--link);text-decoration:none;cursor:pointer}
+.site-main :is(a,button,summary):hover{text-decoration:underline;text-underline-offset:3px}
+:where(.site-main) :is(button,input,select){font:inherit}
+:where(.site-main) button{background:none;border:none;padding:0}
+.site-main :where(h1,h2,h3,p){margin:0}
+.site-main :where(h1,h2,h3,strong){font-weight:600;color:var(--head)}
+.site-main>h1,.publications-header h1,.synapse-note h1.title,.site-main .synapse-post h1{font:600 34px/1.25 var(--ui);letter-spacing:-.8px;color:var(--head);margin:40px 0 10px}
+.intro{color:var(--muted);padding-bottom:22px;border-bottom:1px solid #cfd8e2}
+.blog-entry{display:grid;grid-template-columns:1fr auto;gap:7px 24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.blog-entry h2{font-size:19px;line-height:1.4}
+.blog-entry time,.publications-header a,.author-key{font-size:14px}
+.blog-entry time,.blog-entry p,.author-key,.publication-authors{color:var(--muted)}
+.blog-entry p{max-width:84ch;font-size:15px}
+.publications-header{align-items:baseline;gap:6px 16px;flex-wrap:wrap}
+.publication-year-nav,.publication-resources{display:flex;align-items:baseline;gap:6px 16px;flex-wrap:wrap}
+.publication-year-nav{margin:14px 0;font-size:15px}
+.publication-year-nav span{color:var(--muted);font-size:13px}
+#paper-search{display:block;width:100%;margin:20px 0 10px;border:1px solid #adbaca;border-radius:5px;padding:9px 12px;color:inherit}
+.publication-year{margin:26px 0;scroll-margin-top:20px}
+.publication-year h2{font-size:23px;line-height:1.35;letter-spacing:-.35px;padding-bottom:9px;border-bottom:1px solid #cfd8e2}
+.publication-item{font-size:15px;padding:17px 0;border-bottom:1px solid var(--line)}
+.publication-item:last-child,.blog-entry:last-child{border:0}
+.publication-title{font-size:17px;line-height:1.42;margin-bottom:4px}
+.publication-venue{font-style:italic;margin:1px 0 3px}
+.publication-venue .badge{font-style:normal;font-size:13px;color:var(--muted)}
+.publication-authors .text-body{color:inherit}
+.publication-authors sup{font-size:.78em;line-height:0;color:var(--link);font-weight:600}
+.publication-abstract[open]{width:100%}
+.publication-abstract p{margin-top:8px;color:var(--muted);line-height:1.7}
+.site-main .synapse-post{background:white;margin:40px 0 0;width:100%;padding:0;font:16px/1.6 var(--ui)}
+.site-main .synapse-post .synapse-hero{background:white;border:0;box-shadow:none;padding:0}
+.site-main .synapse-post h1,.synapse-note h1.title{margin:12px 0 18px;max-width:none}
+.site-main .synapse-post :is(h2,h3,p){font-family:var(--ui)}
+.site-main .synapse-post img{max-width:100%;height:auto}
+.synapse-note{--serif:var(--ui);--sans:var(--ui);--accent:#175b98;--link:#175b98;--ink:#192737}
+.synapse-note .article-backdrop{display:none}
+.synapse-note .page{max-width:min(92%,1000px);padding:0}
+@media(max-width:1450px){.synapse-note .navigator{display:none}}
+@media(min-width:1451px){.synapse-note .navigator{left:calc(50% - 700px)}}
+.synapse-note header.masthead{padding:40px 0 8px;text-align:left}
+.synapse-note .page>footer{margin-top:30px}
+@media(max-width:720px){
+ .site-header,.site-main,.site-footer{width:90%}
+ .site-header{height:58px}
+ .site-header nav{gap:clamp(14px,5vw,24px);font-size:14px}
+ .site-main>h1,.publications-header h1,.synapse-note h1.title,.site-main .synapse-post h1{font-size:28px;margin-top:25px}
+ .intro{font-size:15px}.blog-entry{grid-template-columns:1fr;gap:4px;padding:18px 0}
+ .blog-entry time{grid-row:1}.blog-entry h2{font-size:17px}
+ .publication-item{font-size:14px}.publication-title{font-size:16px}
+ .publication-year h2{font-size:20px}.publication-year-nav{gap:8px 14px}
+ .synapse-note header.masthead{padding-top:25px}
+}

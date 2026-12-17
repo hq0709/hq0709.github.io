@@ -8,12 +8,14 @@ navbar_name: Publications
 {% assign pubs_by_year = accepted | group_by: 'pub_date' | sort: 'name' | reverse %}
 {% assign preprints = site.publications | where: 'status', 'preprint' | sort: 'date' | reverse %}
 
-<main class="publications-page">
-    <header class="publications-header">
+<div class="publications-page">
+    <div class="publications-header">
         <h1>Publications</h1>
-        <a href="https://scholar.google.com/citations?user=adC1a0IAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
-    </header>
-    <p class="small text-muted mb-2"><span>† Corresponding author</span> &nbsp;·&nbsp; <span>* Co-first authors</span></p>
+        <a href="https://scholar.google.com/citations?user=adC1a0IAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
+    </div>
+    <p class="author-key"><span>† Corresponding author</span> &nbsp;·&nbsp; <span>* Co-first authors</span></p>
+    <input type="search" id="paper-search" aria-label="Search publications" placeholder="Search titles, authors or venues">
+    <p id="empty" hidden>No matching publications.</p>
     <nav class="publication-year-nav" aria-label="Publication years">
         {% for year in pubs_by_year %}
         <a href="#year-{{ year.name }}">{{ year.name }} <span>{{ year.items.size }}</span></a>
@@ -40,4 +42,24 @@ navbar_name: Publications
         {% endfor %}
     </section>
     {% endif %}
-</main>
+</div>
+
+<script>
+const search=document.querySelector('#paper-search');
+const groups=Array.from(document.querySelectorAll('.publication-year'));
+search.addEventListener('input',()=>{
+ const term=search.value.trim().toLowerCase();
+ for(const group of groups){
+  const papers=Array.from(group.querySelectorAll('article'));
+  for(const paper of papers){
+   const text=Array.from(paper.querySelectorAll('h3,.publication-authors,.publication-venue')).map(el=>el.textContent).join(' ');
+   paper.hidden=!text.toLowerCase().includes(term);
+  }
+  const count=papers.filter(p=>!p.hidden).length;
+  const link=document.querySelector('.publication-year-nav a[href="#'+group.id+'"]');
+  group.hidden=link.hidden=!count;
+  link.querySelector('span').textContent=count;
+ }
+ document.querySelector('#empty').hidden=groups.some(group=>!group.hidden);
+});
+</script>

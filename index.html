@@ -1,142 +1,10 @@
 ---
-layout: null
+layout: default
 title: Homepage
 navbar_name: Home
+description: "Hanqi Jiang studies medical image analysis, model interpretability, and trustworthy AI. Selected research, publications and notes."
 ---
-<!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hanqi (Henry) Jiang 蒋瀚祺 — AI Researcher</title>
-<meta name="description" content="Hanqi Jiang studies medical image analysis, model interpretability, and trustworthy AI. Selected research, publications and notes.">
-<style>
-*{box-sizing:border-box}
-:root{--link:#175b98;--line:#e0e5ea;--muted:#526071;--head:#192737}
-body{color:#303b48;background:white;font:16px/1.6 "Segoe UI",Arial,sans-serif;margin:0}
-header,main,footer{width:min(92%,1000px);margin:auto}
-header,nav,.heading,footer,.search,.social{display:flex;align-items:center;justify-content:space-between}
-header{justify-content:flex-start;height:60px;border-bottom:1px solid var(--line)}
-nav{gap:30px;font-size:15px}
-button,input,select{font:inherit;color:inherit}
-button{background:none;border:0;padding:0;cursor:pointer}
-a,button,summary{color:var(--link);text-decoration:none;cursor:pointer}
-a:hover,button:hover,summary:hover{text-decoration:underline;text-underline-offset:3px}
 
-nav a,nav button{color:var(--muted)}nav a:first-child{color:var(--link);font-weight:600}
-section{margin-top:34px}
-.affiliations{display:flex;align-items:center;gap:14px 24px;margin:18px 0 20px;flex-wrap:wrap}
-.affiliations a{display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.45;color:var(--muted)}
-.affiliations a:hover{text-decoration:none}
-.affiliations a:hover b{color:var(--link);text-decoration:underline}
-.affiliations b{display:block;font-size:17px}
-.affiliations img{width:44px;height:44px;object-fit:contain}
-.affiliations a:nth-child(2) img{width:49px;height:49px;margin:0 -3px}
-@media(max-width:1030px){
-.affiliations{flex-direction:column;align-items:flex-start;gap:12px}
-.affiliations a:nth-child(2) img{margin:0 -2px 0 -3px}
-}
-@media(max-width:720px){
-.affiliations{clear:both;margin:16px 0}
-.affiliations a{font-size:13px}
-.affiliations b{font-size:16px}
-.affiliations img{width:36px;height:36px}
-.affiliations a:nth-child(2) img{width:41px;height:41px}
-}
-.profile{display:flow-root;margin-top:40px}
-.profile>img{width:17%;max-width:165px;float:right;margin:6px 0 15px 5%;border-radius:5px}
-h1,h2,h3,p{margin:0}
-h1,h2,h3,b,strong{font-weight:600;color:var(--head)}
-h1{font-size:34px;letter-spacing:-.8px;line-height:1.25;margin-bottom:16px}
-h1 span{font:400 24px "Microsoft YaHei",sans-serif;margin-left:7px;letter-spacing:2px;color:#394c60}
-.profile p{margin:10px 0;max-width:79%}
-.notice{color:#8b3429;font-weight:600}
-.social{clear:both;justify-content:flex-start;gap:5px 0;flex-wrap:wrap;margin-top:15px;font-size:15px}
-.social a:not(:last-child):after{content:"·";display:inline-block;margin:0 13px;color:#92a1b2}
-.heading{border-bottom:1px solid #cfd8e2;padding-bottom:9px;gap:8px;flex-wrap:wrap}
-h2{font-size:23px;line-height:1.35;letter-spacing:-.35px}
-.heading button,small{font-size:14px}
-article{padding:17px 0;border-bottom:1px solid var(--line)}
-article:last-child{border:0;padding-bottom:0}
-h3{font-size:17px;line-height:1.42;margin-bottom:4px}
-article p,.venue,.links,article summary,.row,details p{font-size:15px}
-article p,details p,small,time{color:var(--muted)}
-.author-key{color:var(--muted);font-size:14px;margin:9px 0 0}
-.author-key span{white-space:nowrap}
-#research .heading{justify-content:flex-start;column-gap:18px}
-#research .author-key{margin:0}
-#research .archive{margin-left:auto}
-@media(max-width:800px){
- #research .author-key{order:3;flex-basis:100%}
- #research .heading{gap:5px 10px}
-}
-.bar .author-key{margin:0 0 10px}
-article sup{font-size:.78em;line-height:0;color:var(--link);font-weight:600}
-article .author{display:inline-block;max-width:100%;overflow-wrap:anywhere}
-@media(max-width:420px){.author-key{font-size:13px}}
-.venue{font-style:italic;margin:1px 0 3px}
-.links{display:inline-flex;gap:16px;margin-right:16px}
-article details{display:inline;font-size:14px}
-article summary{display:inline;list-style:none}
-article summary:after{content:' ▾';font-size:12px}
-article details[open] summary:after{content:' ▴'}
-details p{margin:8px 0;line-height:1.7}
-.news-list{--date:86px;--gap:34px;list-style:none;padding:0 10px 0 0;margin:11px 0 0;max-height:clamp(185px,29vh,230px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#a6bed3 transparent}
-.news-list:focus-visible{outline:2px solid var(--link);outline-offset:4px}
-.news-list.expanded{max-height:none;overflow:visible}
-#news-toggle{font-size:14px}
-@media print{.news-list{max-height:none;overflow:visible}#news-toggle{display:none}}
-.news-list .row{display:grid;grid-template-columns:var(--date) 1fr;column-gap:var(--gap);position:relative;padding:7px 0;line-height:1.55}
-.news-list .row>span{position:relative;padding-left:1.65em}
-.news-list [aria-hidden]{position:absolute;left:0;font-size:.95em}
-.news-list time{font-size:14px;line-height:23px;font-variant-numeric:tabular-nums;color:var(--muted)}
-.news-list .row::before,.news-list .row::after{content:"";position:absolute;left:calc(var(--date) + 8px);top:18px;transform:translateX(-50%)}
-.news-list .row:not(:last-child)::before{width:1px;height:100%;background:#cfdeec}
-.news-list .row::after{width:8px;height:8px;border:2px solid #93afca;border-radius:50%;background:white;box-sizing:border-box;transform:translate(-50%,-50%)}
-.news-list .row:first-child::after{background:var(--link);border-color:var(--link);box-shadow:0 0 0 4px #e6f1fb}
-.news-list .row:first-child time{color:var(--link);font-weight:600}
-.news-list strong{font-weight:700}
-.news-list a:hover{text-decoration:underline}
-#background{scroll-margin-top:24px}
-.history{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin:19px 0}
-.history-group{display:grid;grid-template-rows:subgrid;grid-row:span 4;gap:12px}
-.history-group h3{font-size:17px;margin:0}
-.institution{display:grid;grid-template-columns:46px minmax(0,1fr) auto;column-gap:13px;align-content:start;padding:16px;border:1px solid var(--line);border-radius:8px}
-.institution img{object-fit:contain;grid-row:1/3}
-.institution>div{grid-column:2/-1;grid-row:1/3;display:grid;grid-template-columns:subgrid;align-content:start}
-.institution h4{font-size:16px;font-weight:600;line-height:1.4;margin:0;color:var(--head)}
-.institution .dates{grid-column:3;grid-row:1;font-size:13px;color:var(--muted);line-height:22px;white-space:nowrap}
-.institution .role,.institution p{grid-column:1/-1;font-size:14px;line-height:1.5;margin:3px 0 0}
-.institution p{color:var(--muted);font-size:13px}
-@media(max-width:1000px){.history{grid-template-columns:1fr;row-gap:18px}.history-group{grid-row:auto;grid-template-rows:auto;gap:10px}}
-@media(max-width:520px){
- .institution{padding:13px;grid-template-columns:38px 1fr;column-gap:12px}
- .institution img{width:38px;height:38px}
- .institution .dates{grid-column:2;grid-row:3;margin-top:4px}
-}
-section>details{padding:11px 0;border-bottom:1px solid var(--line)}
-footer{margin:38px auto 0;padding:20px 0 35px;color:var(--muted);font-size:14px}
-dialog{padding:0 28px 25px;width:min(850px,96%);height:86dvh;overscroll-behavior:contain;border:1px solid var(--line);border-radius:8px;color:inherit}
-dialog::backdrop{background:#19273755}
-body:has(dialog[open]){overflow:hidden}
-.bar{position:sticky;top:0;background:white;padding:22px 0 8px;border-bottom:1px solid var(--line)}
-.bar .heading{border:none}#close{font-size:26px;line-height:1;width:32px;color:var(--muted)}
-.search{gap:10px;margin:6px 0}input,select{border:1px solid #adbaca;background:white;border-radius:4px;padding:7px 10px}input{flex:1;min-width:0}
-@media(max-width:720px){
-header,main,footer{width:90%}header{height:58px}nav{gap:24px;font-size:14px}
-.profile{margin-top:25px}.profile>img{width:76px;margin:0 0 7px 10px}
-h1{font-size:clamp(19px,6.1vw,28px);min-height:76px;margin-bottom:12px}h1 span{display:block;margin:5px 0;font-size:18px}
-.profile p{max-width:none;font-size:15px}.social{font-size:14px;gap:3px 14px}.social a:first-child{width:100%}.social a:not(:last-child):after{display:none}
-section{margin-top:28px}h2{font-size:20px}.heading button{font-size:13px}h3{font-size:16px}
-article p,.venue,.links,article summary,.row{font-size:14px}
-.news-list{--date:67px;--gap:23px}.news-list time{font-size:13px;line-height:22px}dialog{padding:0 14px 20px}input,select{font-size:14px;padding:7px}
-}
-
-</style>
-
-</head>
-<body id="top">
-<header>
-<nav><a href="#top">Home</a><button class="archive">Publications</button><a href="https://hq0709.github.io/blog">Blog</a><a href="/pets/">Pets</a></nav></header>
-<main>
 <section class="profile">
 <img src="assets/images/photos/hanqi.jpg" alt="Hanqi (Henry) Jiang">
 <h1>Hanqi (Henry) Jiang <span lang="zh">蒋瀚祺</span></h1>
@@ -202,7 +70,7 @@ article p,.venue,.links,article summary,.row{font-size:14px}
   </div>
 </div>
 <details><summary>Honors & academic service</summary><p>2025 · NSF Student Travel Award, AAAI FSS25 (QIML)<br>2023 · Outstanding Graduation Project of Beijing Province</p><p>Reviewer for TPAMI, TAI, TNNLS, IEEE Transactions on Image Processing, Medical Image Analysis, NeurIPS, ICLR, ECCV, AAAI, MICCAI and ISBI.</p></details></section>
-</main><footer>© 2026 Hanqi Jiang <a href="#top">Back to top ↑</a></footer>
+
 <dialog aria-labelledby="archiveTitle"><div class="bar"><div class="heading"><h2 id="archiveTitle">Publications</h2><button id="close" aria-label="Close">×</button></div>
 <p class="author-key"><span>† Corresponding author</span> &nbsp;·&nbsp; <span>* Co-first authors</span></p>
 <div class="search"><input type="search" placeholder="Search titles, authors or venues" aria-label="Search papers"><select aria-label="Publication year"><option value="">All years</option><option>2027</option><option>2026</option><option>2025</option><option>2024</option><option>Preprints</option></select></div><small id="count" aria-live="polite"></small></div><div id="results"></div></dialog>
@@ -275,4 +143,3 @@ $('input').oninput=$('select').onchange=filter;
 document.querySelectorAll('.archive').forEach(b=>b.onclick=()=>{filter();dialog.showModal();$('input').focus()});
 $('#close').onclick=()=>dialog.close();
 </script>
-</body></html>

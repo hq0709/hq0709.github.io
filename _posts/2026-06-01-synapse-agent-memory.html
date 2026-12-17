@@ -400,7 +400,7 @@ excerpt: "SYNAPSE, accepted to Findings of ACL 2026, turns long-term agent memor
   ol.refs li{margin-bottom:7px}
 
   /* ---------- Footer ---------- */
-  footer{
+  .article-credit{
     margin-top:72px; padding-top:28px; border-top:1px solid var(--rule);
     font-family:var(--sans); font-size:14px; color:var(--ink-soft); line-height:1.7;
   }
@@ -411,8 +411,12 @@ excerpt: "SYNAPSE, accepted to Findings of ACL 2026, turns long-term agent memor
     body{font-size:11.5pt}
   }
 </style>
+{% endraw %}
+<style>{% include site.css %}</style>
 </head>
-<body>
+<body id="top" class="synapse-note">
+{% include navbar.html %}
+{% raw %}
 <div class="article-backdrop" aria-hidden="true">
   <div class="chapter-wash wash-problem" data-start="s1" data-end="s3"></div>
   <div class="chapter-wash wash-system" data-start="s3" data-end="s5"></div>
@@ -1068,7 +1072,7 @@ confidently returns everything <em>except</em> the thing that mattered — I'd l
 
 </main>
 
-<footer>
+<footer class="article-credit">
   <p>Questions, ideas, or war stories about agentic memory? Reach out — and if you're navigating a U.S.
   college application season, take a look at <a href="https://ezcollegeapp.com">EZCollegeApp</a>.</p>
   <p style="color:var(--ink-faint)">© 2026 GyriQAI, Inc. · Findings of ACL 2026 · Last updated July 2026</p>
@@ -1179,7 +1183,7 @@ confidently returns everything <em>except</em> the thing that mattered — I'd l
       if (!start) return;
 
       const end = wash.dataset.end === "after-main"
-        ? document.querySelector("footer")
+        ? document.querySelector(".article-credit")
         : document.getElementById(wash.dataset.end);
       const top = Math.max(0, documentTop(start) - 170);
       const bottom = end ? documentTop(end) - 70 : top + 720;
@@ -1240,6 +1244,9 @@ confidently returns everything <em>except</em> the thing that mattered — I'd l
     new ResizeObserver(scheduleChapterWashLayout).observe(document.querySelector(".page"));
   }
 </script>
+{% endraw %}
+{% include footer.html %}
+{% raw %}
 </body>
 </html>
 
